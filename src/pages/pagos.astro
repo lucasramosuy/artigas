@@ -4,10 +4,10 @@ import PageHero from "../components/PageHero.astro";
 import Lane from "../components/Lane.astro";
 
 const tributos = [
-  { code: "P-01", title: "Contribución inmobiliaria", desc: "Urbana y rural. Recibo digital con número de padrón." },
-  { code: "P-02", title: "Tasa de habilitación", desc: "Comercios y empresas habilitados. Renovación anual." },
-  { code: "P-03", title: "Tránsito", desc: "Tasas de permiso de conducir y multas." },
-  { code: "P-04", title: "Cementerio", desc: "Mantenimiento anual de parcelas y nichos." },
+  { code: "P-01", title: "Contribución inmobiliaria", desc: "Urbana y rural. Recibo digital con número de padrón.", ik: "pagos.p1" },
+  { code: "P-02", title: "Tasa de habilitación", desc: "Comercios y empresas habilitados. Renovación anual.", ik: "pagos.p2" },
+  { code: "P-03", title: "Tránsito", desc: "Tasas de permiso de conducir y multas.", ik: "pagos.p3" },
+  { code: "P-04", title: "Cementerio", desc: "Mantenimiento anual de parcelas y nichos.", ik: "pagos.p4" },
 ];
 ---
 <Base title="Pagos en línea" current="pagos">
@@ -15,29 +15,30 @@ const tributos = [
     kicker="C-02 · Tesorería 24 horas"
     lines={[{ text: "Pagos" }, { text: "sin aduana.", style: "rev" }]}
     lede="Consultá tu deuda y pagá desde el teléfono. El recibo digital tiene la misma validez que el impreso."
+    ik="pagos"
   />
 
   <section class="max-w-[1180px] mx-auto px-5 pb-10">
     <div class="border-[3px] border-ink bg-paper p-6 sm:p-8">
-      <h2 class="h-display text-[clamp(22px,3vw,34px)] mb-2">Consultá tu <span class="out">recibo</span></h2>
-      <p class="text-[14px] text-[#4a4158] mb-5">Ingresá el número de padrón o de documento. Lo encontrás en cualquier recibo anterior.</p>
+      <h2 class="h-display text-[clamp(22px,3vw,34px)] mb-2"><span data-i18n="pagos.h1">Consultá tu</span> <span class="out" data-i18n="pagos.h2">recibo</span></h2>
+      <p class="text-[14px] text-[#4a4158] mb-5" data-i18n="pagos.sub">Ingresá el número de padrón o de documento. Lo encontrás en cualquier recibo anterior.</p>
       <form class="grid sm:grid-cols-[1fr_auto] gap-4" onsubmit="return false">
-        <input class="field" type="text" inputmode="numeric" placeholder="N° de padrón — ej.: 01-234567" />
-        <button class="btn-ink" type="submit">Consultar</button>
+        <input class="field" type="text" inputmode="numeric" placeholder="N° de padrón — ej.: 01-234567" data-i18n-ph="pagos.ph" />
+        <button class="btn-ink" type="submit" data-i18n="pagos.btn">Consultar</button>
       </form>
     </div>
   </section>
 
   <section class="max-w-[1180px] mx-auto px-5 pb-16">
-    <div class="mb-6"><Lane left="Qué" mid="podés pagar" right="acá" /></div>
+    <div class="mb-6"><Lane left="Qué" mid="podés pagar" right="acá" ik="pagos.lane" /></div>
     {tributos.map((t) => (
       <div class="crow">
         <span class="code">{t.code}</span>
         <div class="min-w-0">
-          <h2 class="text-[clamp(19px,2.4vw,30px)]">{t.title}</h2>
-          <p class="text-[13.5px] text-[#4a4158] mt-2 max-w-[520px]">{t.desc}</p>
+          <h2 class="text-[clamp(19px,2.4vw,30px)]" data-i18n={`${t.ik}t`}>{t.title}</h2>
+          <p class="text-[13.5px] text-[#4a4158] mt-2 max-w-[520px]" data-i18n={`${t.ik}d`}>{t.desc}</p>
         </div>
-        <a class="go" href="/tramites/">Ver tasa</a>
+        <a class="go" href="/tramites/" data-i18n="pagos.vertasa">Ver tasa</a>
       </div>
     ))}
     <p class="spec mt-8">Medios de pago — <b>Tarjetas, redes de cobranza y débito</b> · El pago se acredita en 24 h hábiles</p>

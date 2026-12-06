@@ -18,26 +18,28 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("es-UY", { day: "2-dig
     </h1>
     <div class="mt-8 mb-7 relative z-10"><Lane left="UY" mid="Puente de la Concordia" right="BR" /></div>
     <p class="text-[17px] leading-relaxed max-w-[430px] font-medium relative z-10">
-      La ciudad que se cruza a pie ahora tiene una web a la altura:
-      <b class="bg-ink text-amatista px-1.5 py-0.5">trámites, pagos y normas sin aduana.</b>
+      <span data-i18n="home.lede">La ciudad que se cruza a pie ahora tiene una web a la altura:</span>
+      <b class="bg-ink text-amatista px-1.5 py-0.5" data-i18n="home.ledeb">trámites, pagos y normas sin aduana.</b>
     </p>
     <p class="spec mt-7 relative z-10">Ejemplar N° 001 — <b>Amatista</b> · SiO₂ · Yacimientos Zona Catalán · Capital Nacional de la Amatista</p>
     <div class="font-mono text-[11px] leading-loose font-bold tracking-[.08em] mt-6 sm:absolute sm:right-5 sm:bottom-14 sm:text-right sm:mt-0 relative z-10">
-      Triple frontera: UY · BR · AR<br />Río Cuareim y río Uruguay<br />73.378 habitantes
+      <span class="block" data-i18n="home.s1">Triple frontera: UY · BR · AR</span>
+      <span class="block" data-i18n="home.s2">Río Cuareim y río Uruguay</span>
+      <span class="block">73.378 <span data-i18n="home.s3b">habitantes</span></span>
     </div>
   </section>
 
   <section class="max-w-[1180px] mx-auto px-5 pb-14 relative">
     <div class="diam absolute right-8 -top-6 z-10"><span>15<br />DIC</span></div>
-    <Crow code="C-01" title="Trámites y servicios" desc="Permiso de conducir, contribución, habilitaciones, carné de manipulador. Requisitos y PDFs al frente." href="/tramites/" cta="Entrar" />
-    <Crow code="C-02" title="Pagos en línea" desc="Contribución urbana y rural: recibo, consulta y pago desde el teléfono." href="/pagos/" cta="Pagar" />
-    <Crow code="C-03" title="Gobierno abierto" desc="Decretos y resoluciones con buscador, licitaciones con plazos, rendición de cuentas." href="/gobierno-abierto/" cta="Ver" />
+    <Crow code="C-01" title="Trámites y servicios" desc="Permiso de conducir, contribución, habilitaciones, carné de manipulador. Requisitos y PDFs al frente." href="/tramites/" cta="Entrar" ik="home.c1" />
+    <Crow code="C-02" title="Pagos en línea" desc="Contribución urbana y rural: recibo, consulta y pago desde el teléfono." href="/pagos/" cta="Pagar" ik="home.c2" />
+    <Crow code="C-03" title="Gobierno abierto" desc="Decretos y resoluciones con buscador, licitaciones con plazos, rendición de cuentas." href="/gobierno-abierto/" cta="Ver" ik="home.c3" />
   </section>
 
   <section class="max-w-[1180px] mx-auto px-5 pb-16">
     <div class="flex items-end justify-between gap-4 mb-6">
-      <h2 class="h-display text-[clamp(26px,4vw,44px)]">Últimas <span class="out">noticias</span></h2>
-      <a href="/noticias/" class="tag underline underline-offset-4 decoration-2 whitespace-nowrap">Ver todas →</a>
+      <h2 class="h-display text-[clamp(26px,4vw,44px)]"><span data-i18n="home.news1">Últimas</span> <span class="out" data-i18n="home.news2">noticias</span></h2>
+      <a href="/noticias/" class="tag underline underline-offset-4 decoration-2 whitespace-nowrap" data-i18n="home.allnews">Ver todas →</a>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-0 border-[3px] border-ink bg-ink">
       {noticias.slice(0, 4).map((n, i) => (

@@ -1,50 +1,97 @@
 ---
 import Base from "../../layouts/Base.astro";
-import decretos from "../../data/decretos.json";
-
-const fmt = (d: string) => new Date(d).toLocaleDateString("es-UY", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
 ---
-<Base title="Decretos y resoluciones" current="gobierno">
+<Base title="Decretos y resoluciones" current="gobierno" description="Archivo normativo completo de la Intendencia de Artigas: 1.049 decretos y resoluciones con buscador.">
   <section class="max-w-[1180px] mx-auto px-5 pt-12 pb-8">
-    <a href="/gobierno-abierto/" class="tag underline underline-offset-4 decoration-2">← Gobierno abierto</a>
-    <h1 class="h-display text-[clamp(34px,6vw,80px)] mt-6">Decretos y <span class="rev">resoluciones.</span></h1>
-    <p class="mt-6 text-[17px] leading-relaxed max-w-[520px] font-medium">El archivo normativo completo, con buscador. Cada norma enlaza a su PDF original en artigas.gub.uy.</p>
-    <p class="spec mt-6">1.049 normas publicadas · <b>muestra: últimas 12</b></p>
+    <a href="/gobierno-abierto/" class="tag underline underline-offset-4 decoration-2" data-i18n="dec.back">← Gobierno abierto</a>
+    <h1 class="h-display text-[clamp(34px,6vw,80px)] mt-6"><span data-i18n="dec.h1">Decretos y</span> <span class="rev" data-i18n="dec.h2">resoluciones.</span></h1>
+    <p class="mt-6 text-[17px] leading-relaxed max-w-[520px] font-medium" data-i18n="dec.lede">El archivo normativo completo, con buscador. Cada norma enlaza a su PDF original en artigas.gub.uy.</p>
+    <p class="spec mt-6"><b>1.049 normas</b> · archivo completo · fuente: API pública de artigas.gub.uy</p>
   </section>
 
   <section class="max-w-[1180px] mx-auto px-5 pb-16">
     <label class="block mb-6">
-      <span class="tag block mb-2">Buscar por número, fecha o texto</span>
-      <input id="q" type="search" class="field" placeholder="Ej.: decreto 2026, habilitación, tránsito…" autocomplete="off" />
+      <span class="tag block mb-2" data-i18n="dec.qlabel">Buscar por número, fecha o texto</span>
+      <input id="q" type="search" class="field" placeholder="Ej.: decreto 2026, habilitación, tránsito…" autocomplete="off" data-i18n-ph="dec.qph" />
     </label>
-    <div id="lista">
-      {decretos.map((d, i) => (
-        <div class="crow" data-q={`${d.title} ${fmt(d.date)}`.toLowerCase()}>
-          <span class="code">N°{String(i + 1).padStart(3, "0")}</span>
-          <div class="min-w-0">
-            <h2 class="text-[clamp(15px,2vw,22px)]"><a href={d.link} target="_blank" rel="noopener">{d.title}</a></h2>
-            <p class="tag mt-2 opacity-70">{fmt(d.date)}</p>
-          </div>
-          <a class="go" href={d.link} target="_blank" rel="noopener">PDF ↗</a>
-        </div>
-      ))}
-    </div>
-    <p id="vacio" class="hidden spec">Sin resultados — probá con otra palabra</p>
+    <p class="tag opacity-60 mb-4"><span id="count">…</span> <span data-i18n="buscar.normas">Normas</span></p>
+    <div id="lista"></div>
+    <p id="loading" class="spec" data-i18n="dec.loading">Cargando el archivo completo…</p>
+    <p id="vacio" class="hidden spec" data-i18n="common.vacio">Sin resultados — probá con otra palabra</p>
+    <button id="mas" type="button" class="btn-out w-full mt-6 hidden" data-i18n="dec.more">Mostrar más</button>
   </section>
 
   <script>
+    const lista = document.getElementById("lista")!;
     const q = document.getElementById("q") as HTMLInputElement;
-    const rows = [...document.querySelectorAll<HTMLElement>("#lista [data-q]")];
+    const count = document.getElementById("count")!;
     const vacio = document.getElementById("vacio")!;
-    q?.addEventListener("input", () => {
+    const loading = document.getElementById("loading")!;
+    const mas = document.getElementById("mas") as HTMLButtonElement;
+    const fmtD = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("es-UY", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+    let data: { d: string; t: string; u: string; x: string }[] = [];
+    let filtrada: typeof data = [];
+    let shown = 0;
+    const PAGE = 50;
+
+    function row(n: { d: string; t: string; u: string; x: string }, i: number) {
+      const el = document.createElement("div");
+      el.className = "crow";
+      const code = document.createElement("span");
+      code.className = "code";
+      code.textContent = "N°" + String(i + 1).padStart(4, "0");
+      const mid = document.createElement("div");
+      mid.className = "min-w-0";
+      const h = document.createElement("h2");
+      h.className = "text-[clamp(15px,2vw,22px)]";
+      const a = document.createElement("a");
+      a.href = n.u; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = n.t;
+      h.appendChild(a);
+      const dt = document.createElement("p");
+      dt.className = "tag mt-2 opacity-70";
+      dt.textContent = fmtD(n.d);
+      mid.appendChild(h); mid.appendChild(dt);
+      if (n.x) {
+        const xx = document.createElement("p");
+        xx.className = "text-[13px] text-[#4a4158] mt-1 max-w-[560px]";
+        xx.textContent = n.x.slice(0, 140);
+        mid.appendChild(xx);
+      }
+      const go = document.createElement("a");
+      go.className = "go"; go.href = n.u; go.target = "_blank"; go.rel = "noopener";
+      go.textContent = "PDF ↗";
+      el.appendChild(code); el.appendChild(mid); el.appendChild(go);
+      return el;
+    }
+
+    function render(reset = true) {
+      if (reset) { lista.innerHTML = ""; shown = 0; }
+      const next = filtrada.slice(shown, shown + PAGE);
+      next.forEach((n, k) => lista.appendChild(row(n, shown + k)));
+      shown += next.length;
+      count.textContent = String(filtrada.length);
+      vacio.classList.toggle("hidden", filtrada.length > 0);
+      mas.classList.toggle("hidden", shown >= filtrada.length);
+    }
+
+    function buscar() {
       const v = q.value.trim().toLowerCase();
-      let vis = 0;
-      rows.forEach((r) => {
-        const show = !v || (r.dataset.q || "").includes(v);
-        r.style.display = show ? "" : "none";
-        if (show) vis++;
-      });
-      vacio.classList.toggle("hidden", vis > 0);
-    });
+      filtrada = !v ? data : data.filter((n) => (n.t + " " + n.x + " " + n.d).toLowerCase().includes(v));
+      render();
+    }
+
+    q.addEventListener("input", buscar);
+    mas.addEventListener("click", () => render(false));
+
+    fetch("/data/normas.json")
+      .then((r) => r.json())
+      .then((j) => {
+        data = j.decretos;
+        filtrada = data;
+        loading.classList.add("hidden");
+        render();
+      })
+      .catch(() => { loading.textContent = "No se pudo cargar el archivo — artigas.gub.uy/normas"; });
   </script>
 </Base>

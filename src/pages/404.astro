@@ -4,17 +4,17 @@ import Lane from "../components/Lane.astro";
 ---
 <Base title="Página no encontrada">
   <section class="max-w-[1180px] mx-auto px-5 pt-16 pb-20">
-    <p class="tag mb-6">Control fronterizo</p>
+    <p class="tag mb-6" data-i18n="e404.tag">Control fronterizo</p>
     <h1 class="h-display text-[clamp(44px,9vw,130px)]">
       <span class="block"><span class="out">404:</span></span>
-      <span class="block">este cruce</span>
-      <span class="block"><span class="rev">no existe.</span></span>
+      <span class="block" data-i18n="e404.l2">este cruce</span>
+      <span class="block"><span class="rev" data-i18n="e404.l3">no existe.</span></span>
     </h1>
-    <div class="mt-8 mb-8"><Lane left="UY" mid="Página sin habilitación" right="BR" /></div>
-    <p class="text-[17px] leading-relaxed max-w-[430px] font-medium mb-8">La página que buscás no está o se movió. Volvé al km 0 y seguís por un carril habilitado.</p>
+    <div class="mt-8 mb-8"><Lane left="UY" mid="Página sin habilitación" right="BR" ik="e404.lane" /></div>
+    <p class="text-[17px] leading-relaxed max-w-[430px] font-medium mb-8" data-i18n="e404.p">La página que buscás no está o se movió. Volvé al km 0 y seguís por un carril habilitado.</p>
     <div class="flex flex-wrap gap-4">
-      <a href="/" class="btn-ink">Volver al km 0</a>
-      <a href="/tramites/" class="btn-out">Ir a trámites</a>
+      <a href="/" class="btn-ink" data-i18n="e404.b1">Volver al km 0</a>
+      <a href="/tramites/" class="btn-out" data-i18n="e404.b2">Ir a trámites</a>
     </div>
   </section>
 </Base>

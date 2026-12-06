@@ -6,19 +6,24 @@ interface Props {
   lede?: string;
   spec?: string;
   crystal?: boolean;
+  ik?: string;
 }
-const { kicker, lines, lede, spec, crystal = false } = Astro.props;
+const { kicker, lines, lede, spec, crystal = false, ik } = Astro.props;
 ---
 <section class="relative max-w-[1180px] mx-auto px-5 pt-14 pb-10 sm:pt-16">
   {crystal && <Crystal class="absolute -right-4 sm:-right-8 top-0 w-[150px] sm:w-[300px] opacity-50 sm:opacity-95 pointer-events-none" />}
-  <p class="tag mb-5 relative z-10">{kicker}</p>
+  <p class="tag mb-5 relative z-10" data-i18n={ik ? `${ik}.k` : undefined}>{kicker}</p>
   <h1 class="h-display text-[clamp(38px,7.6vw,106px)] relative z-10">
-    {lines.map((l) => (
+    {lines.map((l, i) => (
       <span class="block">
-        {l.style === "rev" ? <span class="rev">{l.text}</span> : l.style === "out" ? <span class="out">{l.text}</span> : l.text}
+        {l.style === "rev"
+          ? <span class="rev" data-i18n={ik ? `${ik}.l${i + 1}` : undefined}>{l.text}</span>
+          : l.style === "out"
+            ? <span class="out" data-i18n={ik ? `${ik}.l${i + 1}` : undefined}>{l.text}</span>
+            : <span data-i18n={ik ? `${ik}.l${i + 1}` : undefined}>{l.text}</span>}
       </span>
     ))}
   </h1>
-  {lede && <p class="mt-7 text-[17px] leading-relaxed max-w-[460px] font-medium relative z-10">{lede}</p>}
+  {lede && <p class="mt-7 text-[17px] leading-relaxed max-w-[460px] font-medium relative z-10" data-i18n={ik ? `${ik}.lede` : undefined}>{lede}</p>}
   {spec && <p class="spec mt-7 relative z-10" set:html={spec} />}
 </section>

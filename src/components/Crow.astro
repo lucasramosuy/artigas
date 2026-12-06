@@ -1,15 +1,15 @@
 ---
-interface Props { code: string; title: string; desc?: string; href: string; cta?: string; date?: string; meta?: string; }
-const { code, title, desc, href, cta = "Entrar", date, meta } = Astro.props;
+interface Props { code: string; title: string; desc?: string; href: string; cta?: string; date?: string; meta?: string; ik?: string; }
+const { code, title, desc, href, cta = "Entrar", date, meta, ik } = Astro.props;
 ---
 <div class="crow">
   <span class="code">{code}</span>
   <div class="min-w-0">
-    <h3 class="text-[clamp(19px,2.4vw,30px)]"><a class="stretched" href={href}>{title}</a></h3>
-    {desc && <p class="text-[13.5px] text-[#4a4158] mt-2 max-w-[520px]">{desc}</p>}
+    <h3 class="text-[clamp(19px,2.4vw,30px)]"><a class="stretched" href={href} data-i18n={ik ? `${ik}t` : undefined}>{title}</a></h3>
+    {desc && <p class="text-[13.5px] text-[#4a4158] mt-2 max-w-[520px]" data-i18n={ik ? `${ik}d` : undefined}>{desc}</p>}
     {meta && <p class="tag mt-2 opacity-70">{meta}</p>}
   </div>
   {date
     ? <span class="go" style="cursor:default">{date}</span>
-    : <a class="go" href={href}>{cta}</a>}
+    : <a class="go" href={href} data-i18n={ik ? `${ik}go` : undefined}>{cta}</a>}
 </div>

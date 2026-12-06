@@ -1,5 +1,5 @@
 ---
-interface Props { left: string; mid: string; right: string; }
-const { left, mid, right } = Astro.props;
+interface Props { left: string; mid: string; right: string; ik?: string; }
+const { left, mid, right, ik } = Astro.props;
 ---
-<div class="lane"><span>{left}</span><span class="dash"></span><span>{mid}</span><span class="dash"></span><span>{right}</span></div>
+<div class="lane"><span data-i18n={ik ? `${ik}.l` : undefined}>{left}</span><span class="dash"></span><span data-i18n={ik ? `${ik}.m` : undefined}>{mid}</span><span class="dash"></span><span data-i18n={ik ? `${ik}.r` : undefined}>{right}</span></div>
