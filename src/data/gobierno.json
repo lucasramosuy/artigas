@@ -1,0 +1,68 @@
+{
+  "ejecutivo": [
+    {
+      "code": "G-01",
+      "cargo": "Intendente",
+      "nombre": "Emiliano Soravilla",
+      "detalle": "Escribano. Asumió el 10 de julio de 2025. El intendente más joven del país.",
+      "fuente": "elpais.com.uy, 10/07/2025"
+    },
+    {
+      "code": "G-02",
+      "cargo": "Secretaria General",
+      "nombre": "Valentina Dos Santos",
+      "detalle": "Doctora. Asumió el 10 de julio de 2025.",
+      "fuente": "elpais.com.uy, 10/07/2025"
+    },
+    {
+      "code": "G-03",
+      "cargo": "Dirección General",
+      "nombre": null,
+      "detalle": "Sin confirmación pública al momento de esta propuesta.",
+      "fuente": null
+    }
+  ],
+  "reparticiones": [
+    { "code": "1.03", "nombre": "Tránsito, Transporte y Terminal", "titular": null, "internos": "1510–1590" },
+    { "code": "1.04", "nombre": "Arquitectura", "titular": null, "internos": "1400–1451" },
+    { "code": "1.05", "nombre": "Gestión Ambiental", "titular": null, "internos": "2100–2300" },
+    { "code": "1.06", "nombre": "Desarrollo Productivo e Industrial", "titular": null, "internos": "1700–1710" },
+    { "code": "1.07", "nombre": "Cultura, Deportes y Turismo", "titular": null, "internos": "3100–3270" },
+    { "code": "1.08", "nombre": "Hacienda", "titular": "Juan Guruceaga", "titularDetalle": "Contador. Confirmado por prensa local, marzo 2026.", "internos": "1300–1372" },
+    { "code": "1.09", "nombre": "Desarrollo Social", "titular": null, "internos": "4100–4330" },
+    { "code": "1.10", "nombre": "Infraestructura y Obras", "titular": null, "internos": "1930–1937" },
+    { "code": "1.11", "nombre": "Abasto Municipal", "titular": null, "internos": "1660–1680" },
+    { "code": "1.15", "nombre": "Talleres Municipales", "titular": null, "internos": "5100–5210" },
+    { "code": "—", "nombre": "Unidad de Recursos Humanos", "titular": null, "internos": "1200–1250" },
+    { "code": "—", "nombre": "Unidad Asesora Jurídica Notarial", "titular": null, "internos": "1116–1131" },
+    { "code": "—", "nombre": "Secretaría Administrativa", "titular": null, "internos": "1108–1134" },
+    { "code": "—", "nombre": "Unidad de Comunicación", "titular": null, "internos": "1111–1113" },
+    { "code": "—", "nombre": "Unidad de Informática", "titular": null, "internos": "1010–1015" },
+    { "code": "—", "nombre": "Unidad de Planificación", "titular": null, "internos": "1119" }
+  ],
+  "municipios": [
+    { "code": "1.12", "localidad": "Bella Unión", "alcalde": "Fabiana García", "detalle": "Alcaldesa. Asumió el 10 de julio de 2025.", "internos": "6105–6176" },
+    { "code": "1.13", "localidad": "Tomás Gomensoro", "alcalde": "Federico Arbiza", "detalle": "Alcalde. Renovó su mandato el 10 de julio de 2025.", "internos": "6200–6220" },
+    { "code": "1.14", "localidad": "Baltasar Brum", "alcalde": "Laura Roza González", "detalle": "Alcaldesa. Asumió el 10 de julio de 2025.", "internos": "6300–6320" },
+    { "code": "—", "localidad": "Bernabé Rivera", "alcalde": null, "detalle": "Centro de atención comunal.", "internos": "4770 2119" }
+  ],
+  "junta": {
+    "titulo": "Junta Departamental de Artigas",
+    "miembros": [
+      { "cargo": "Presidente", "nombre": "Nelton Barreda" },
+      { "cargo": "Primer Vicepresidente", "nombre": "Mateo Ayala" },
+      { "cargo": "Segundo Vicepresidente", "nombre": "Sebastián Paz" }
+    ],
+    "direccion": "Av. Carlos Lecueder N° 510, Artigas",
+    "telefono": "4772 4833",
+    "fuente": "Oficina Nacional de Servicio Civil, Gobiernos Departamentales 2025"
+  },
+  "agenda": [
+    "Unidad de Auditoría Interna",
+    "Amatista Termal",
+    "Museo de la Piedra Preciosa",
+    "Semana de la Amatista",
+    "Pórticos de acceso",
+    "Cierre del vertedero a cielo abierto"
+  ]
+}

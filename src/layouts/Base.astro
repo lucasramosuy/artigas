@@ -10,6 +10,7 @@ import Bridge from "../components/Bridge.astro";
 interface Props { title: string; description?: string; current?: string; }
 const { title, description = "Propuesta de rediseño del sitio de la Intendencia de Artigas.", current = "" } = Astro.props;
 const nav = [
+  { href: "/gobierno/", label: "Gobierno", key: "gob" },
   { href: "/tramites/", label: "Trámites", key: "tramites" },
   { href: "/pagos/", label: "Pagos", key: "pagos" },
   { href: "/gobierno-abierto/", label: "Gobierno Abierto", key: "gobierno" },
@@ -50,7 +51,7 @@ const nav = [
     </div>
     <div class="max-w-[1180px] mx-auto px-5 py-6 flex flex-wrap justify-between gap-3 font-mono text-[10px] tracking-[.16em] uppercase border-t-2 border-amatista/40 mt-6">
       <span>Intendencia de Artigas</span>
-      <span>Av. Lecueder 455</span>
+      <span>Av. Lecueder 472</span>
       <span>artigas.gub.uy</span>
       <span>30°28'S — 56°28'W</span>
     </div>

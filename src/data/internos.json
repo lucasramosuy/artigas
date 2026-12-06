@@ -1,0 +1,1150 @@
+[
+ {
+  "section": "Sede Central",
+  "entries": [
+   {
+    "dep": "Despacho Intendente",
+    "num": "1000"
+   },
+   {
+    "dep": "Secretaria de la  Directora General",
+    "num": "1101"
+   },
+   {
+    "dep": "Dirección General",
+    "num": "1102"
+   },
+   {
+    "dep": "Fax Secretaria General",
+    "num": "1103"
+   },
+   {
+    "dep": "Secretaria Intendente",
+    "num": "1104"
+   },
+   {
+    "dep": "Secretario General",
+    "num": "1005"
+   },
+   {
+    "dep": "Srio. De  Secretaria General",
+    "num": "1006"
+   },
+   {
+    "dep": "Asesoría Intendente",
+    "num": "1007"
+   },
+   {
+    "dep": "Sala de Reuniones",
+    "num": "1107"
+   },
+   {
+    "dep": "Centralita",
+    "num": "1001"
+   },
+   {
+    "dep": "Centralita",
+    "num": "1002"
+   },
+   {
+    "dep": "Informes",
+    "num": "1130"
+   },
+   {
+    "dep": "Asesoria Jurídica",
+    "num": "1131"
+   },
+   {
+    "dep": "Sec. Administrativa",
+    "num": "1108"
+   },
+   {
+    "dep": "Sec. Administrativa",
+    "num": "1109"
+   },
+   {
+    "dep": "Sec. Administrativa",
+    "num": "1132"
+   },
+   {
+    "dep": "Sec. Administrativa",
+    "num": "1133"
+   },
+   {
+    "dep": "Conserjería",
+    "num": "1110"
+   },
+   {
+    "dep": "U de Comunicaciones",
+    "num": "1111"
+   },
+   {
+    "dep": "U de Comunicaciones",
+    "num": "1113"
+   },
+   {
+    "dep": "Sub Sec. Administrativa",
+    "num": "1114"
+   },
+   {
+    "dep": "Sub Sec. Administrativa",
+    "num": "1115"
+   },
+   {
+    "dep": "Sub Sec. Administrativa",
+    "num": "1134"
+   },
+   {
+    "dep": "Jurídica",
+    "num": "1116"
+   },
+   {
+    "dep": "Jurídica",
+    "num": "1117"
+   },
+   {
+    "dep": "Jurídica",
+    "num": "1118"
+   },
+   {
+    "dep": "Unidad de Planificación",
+    "num": "1119"
+   },
+   {
+    "dep": "UNOT",
+    "num": "1121"
+   },
+   {
+    "dep": "Informática",
+    "num": "1010"
+   },
+   {
+    "dep": "Informática",
+    "num": "1011"
+   },
+   {
+    "dep": "Informática",
+    "num": "1012"
+   },
+   {
+    "dep": "Informática",
+    "num": "1013"
+   },
+   {
+    "dep": "Informática",
+    "num": "1014"
+   },
+   {
+    "dep": "Informática",
+    "num": "1015"
+   },
+   {
+    "dep": "Cafetería",
+    "num": "1120"
+   },
+   {
+    "dep": "Fax Reguladora de Trámites",
+    "num": "1123"
+   },
+   {
+    "dep": "Reguladora de Trámites",
+    "num": "1124"
+   },
+   {
+    "dep": "Reguladora de Trámites",
+    "num": "1125"
+   },
+   {
+    "dep": "Oficina de Registro Civil",
+    "num": "1126"
+   },
+   {
+    "dep": "Oficina de Registro Civil",
+    "num": "1122"
+   },
+   {
+    "dep": "Asistencia Técnica Mecánica",
+    "num": "1127"
+   },
+   {
+    "dep": "Tribunal de Cuentas",
+    "num": "1128"
+   }
+  ]
+ },
+ {
+  "section": "RRHH",
+  "entries": [
+   {
+    "dep": "Dirección",
+    "num": "1200"
+   },
+   {
+    "dep": "Fax RRHH",
+    "num": "1220"
+   },
+   {
+    "dep": "Cuentas Personales",
+    "num": "1221"
+   },
+   {
+    "dep": "Personal",
+    "num": "1222"
+   },
+   {
+    "dep": "",
+    "num": "1223"
+   },
+   {
+    "dep": "Oficina Administrativa",
+    "num": "1230"
+   },
+   {
+    "dep": "Oficina Administrativa",
+    "num": "1231"
+   },
+   {
+    "dep": "Defensa del Consumidor",
+    "num": "1250"
+   },
+   {
+    "dep": "U de Salud Laboral",
+    "num": "1240"
+   },
+   {
+    "dep": "U de Salud Laboral",
+    "num": "1241"
+   },
+   {
+    "dep": "U de  Salud Laboral",
+    "num": "1242"
+   }
+  ]
+ },
+ {
+  "section": "Hacienda",
+  "entries": [
+   {
+    "dep": "Fax Adquisiciones",
+    "num": "1370"
+   },
+   {
+    "dep": "Adquisiciones",
+    "num": "1371"
+   },
+   {
+    "dep": "Adquisiciones",
+    "num": "1372"
+   },
+   {
+    "dep": "Contaduría",
+    "num": "1320"
+   },
+   {
+    "dep": "Contaduría",
+    "num": "1321"
+   },
+   {
+    "dep": "Fax Contaduria",
+    "num": "1322"
+   },
+   {
+    "dep": "Contaduria",
+    "num": "1333"
+   },
+   {
+    "dep": "Dirección",
+    "num": "1300"
+   },
+   {
+    "dep": "Secretaria de Hacienda",
+    "num": "1301"
+   },
+   {
+    "dep": "Licitaciones",
+    "num": "1329"
+   },
+   {
+    "dep": "Licitaciones",
+    "num": "1330"
+   },
+   {
+    "dep": "Licitaciones",
+    "num": "1331"
+   },
+   {
+    "dep": "Licitaciones",
+    "num": "1332"
+   },
+   {
+    "dep": "Notarial",
+    "num": "1340"
+   },
+   {
+    "dep": "Notarial",
+    "num": "1341"
+   },
+   {
+    "dep": "Liquidaciones",
+    "num": "1350"
+   },
+   {
+    "dep": "Liquidaciones",
+    "num": "1351"
+   },
+   {
+    "dep": "Liquidaciones",
+    "num": "1352"
+   },
+   {
+    "dep": "Liquidaciones",
+    "num": "1353"
+   },
+   {
+    "dep": "Liquidaciones",
+    "num": "1051"
+   },
+   {
+    "dep": "Tesorería",
+    "num": "1360"
+   },
+   {
+    "dep": "Tesorería",
+    "num": "1361"
+   },
+   {
+    "dep": "Tributos (oficina)",
+    "num": "1309"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1317"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1318"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1319"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1320"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1321"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1322"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1323"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1324"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1325"
+   },
+   {
+    "dep": "Tributos (oficina)",
+    "num": "1310"
+   },
+   {
+    "dep": "Tributos (Atención Publico)",
+    "num": "1311"
+   },
+   {
+    "dep": "Tributos (Fax)",
+    "num": "1312"
+   },
+   {
+    "dep": "Tributos (Atención Publico)",
+    "num": "1313"
+   },
+   {
+    "dep": "Tributos (Atención Publico)",
+    "num": "1314"
+   },
+   {
+    "dep": "Tributos (oficina)",
+    "num": "1315"
+   },
+   {
+    "dep": "Tributos (Atención Publico)",
+    "num": "1326"
+   },
+   {
+    "dep": "Tributos",
+    "num": "1327"
+   }
+  ]
+ },
+ {
+  "section": "Arquitectura",
+  "entries": [
+   {
+    "dep": "Dirección",
+    "num": "1400"
+   },
+   {
+    "dep": "Secretaria",
+    "num": "1401"
+   },
+   {
+    "dep": "Sala de  Dibujo",
+    "num": "1410"
+   },
+   {
+    "dep": "Unidad  Localidades en Desarrollo",
+    "num": "1411"
+   },
+   {
+    "dep": "Catastro",
+    "num": "1420"
+   },
+   {
+    "dep": "Archivo Arquitectura",
+    "num": "1421"
+   },
+   {
+    "dep": "Asentamientos Irregulares",
+    "num": "1450"
+   },
+   {
+    "dep": "Acentamientos",
+    "num": "1451"
+   }
+  ]
+ },
+ {
+  "section": "Transito",
+  "entries": [
+   {
+    "dep": "Fax",
+    "num": "1510"
+   },
+   {
+    "dep": "Area Salud",
+    "num": "1515"
+   },
+   {
+    "dep": "Multas",
+    "num": "1520"
+   },
+   {
+    "dep": "Caja",
+    "num": "1525"
+   },
+   {
+    "dep": "Empadronamiento",
+    "num": "1530"
+   },
+   {
+    "dep": "Transporte",
+    "num": "1540"
+   },
+   {
+    "dep": "Licencias",
+    "num": "1545"
+   },
+   {
+    "dep": "Licencia de Conducir",
+    "num": "1550"
+   },
+   {
+    "dep": "Inspección Vehicular",
+    "num": "1560"
+   },
+   {
+    "dep": "Terminal",
+    "num": "1570"
+   },
+   {
+    "dep": "CECOED",
+    "num": "1580"
+   },
+   {
+    "dep": "Cuerpo Inspectivo",
+    "num": "1590"
+   }
+  ]
+ },
+ {
+  "section": "Abasto",
+  "entries": [
+   {
+    "dep": "Oficina",
+    "num": "1660"
+   },
+   {
+    "dep": "Fax",
+    "num": "1661"
+   },
+   {
+    "dep": "Oficina",
+    "num": "1662"
+   },
+   {
+    "dep": "Oficina",
+    "num": "1663"
+   },
+   {
+    "dep": "Carniceria",
+    "num": "1665"
+   },
+   {
+    "dep": "Frigorífico",
+    "num": "1670"
+   },
+   {
+    "dep": "Frigorífico",
+    "num": "1675"
+   },
+   {
+    "dep": "Frigorífico",
+    "num": "1680"
+   }
+  ]
+ },
+ {
+  "section": "Cultura",
+  "entries": [
+   {
+    "dep": "Dirección",
+    "num": "3100"
+   },
+   {
+    "dep": "Cultura",
+    "num": "3110"
+   },
+   {
+    "dep": "Museo",
+    "num": "3130"
+   },
+   {
+    "dep": "Museo de la Piedra",
+    "num": "3140"
+   },
+   {
+    "dep": "Gimnasio",
+    "num": "3160"
+   },
+   {
+    "dep": "Deportes",
+    "num": "3170"
+   },
+   {
+    "dep": "Turismo",
+    "num": "3180"
+   },
+   {
+    "dep": "Auditorio (sereno)",
+    "num": "3120"
+   },
+   {
+    "dep": "Casa Cultura",
+    "num": "3250"
+   },
+   {
+    "dep": "Biblioteca Central",
+    "num": "3255"
+   },
+   {
+    "dep": "Tendiendo Redes",
+    "num": "3260"
+   },
+   {
+    "dep": "Centro Vecinal Ayui",
+    "num": "3265"
+   },
+   {
+    "dep": "Centro Vecinal Plaza Fabini",
+    "num": "3270"
+   }
+  ]
+ },
+ {
+  "section": "Infraestructura",
+  "entries": [
+   {
+    "dep": "Infraestructura",
+    "num": "1930"
+   },
+   {
+    "dep": "Inf. Director",
+    "num": "1931"
+   },
+   {
+    "dep": "Obras Urbanas",
+    "num": "1932"
+   },
+   {
+    "dep": "Déposito",
+    "num": "1933"
+   },
+   {
+    "dep": "Obras Mecánicas",
+    "num": "1934"
+   },
+   {
+    "dep": "Obras Mecánicas",
+    "num": "1935"
+   },
+   {
+    "dep": "Archivo",
+    "num": "1936"
+   },
+   {
+    "dep": "Deposito N° 6",
+    "num": "1937"
+   }
+  ]
+ },
+ {
+  "section": "Talleres",
+  "entries": [
+   {
+    "dep": "Dirección",
+    "num": "5100"
+   },
+   {
+    "dep": "Oficina Administrativa",
+    "num": "5110"
+   },
+   {
+    "dep": "Oficina Administrativa",
+    "num": "5120"
+   },
+   {
+    "dep": "Almacenes",
+    "num": "5130"
+   },
+   {
+    "dep": "Sereno",
+    "num": "5140"
+   },
+   {
+    "dep": "Alumbrado",
+    "num": "5200"
+   },
+   {
+    "dep": "Alumbrado",
+    "num": "5210"
+   }
+  ]
+ },
+ {
+  "section": "Desarrollo Productivo",
+  "entries": [
+   {
+    "dep": "Proyecto Ovino",
+    "num": "1700"
+   },
+   {
+    "dep": "Desarrollo Productivo",
+    "num": "1705"
+   },
+   {
+    "dep": "Desarrollo Productivo",
+    "num": "1710"
+   }
+  ]
+ },
+ {
+  "section": "Gestión Ambiental",
+  "entries": [
+   {
+    "dep": "Mesa de Entrada",
+    "num": "2110"
+   },
+   {
+    "dep": "Dir. Ges. Ambiental",
+    "num": "2115"
+   },
+   {
+    "dep": "Secretaria",
+    "num": "2100"
+   },
+   {
+    "dep": "Oficina Central",
+    "num": "2200"
+   },
+   {
+    "dep": "Cementerio",
+    "num": "2120"
+   },
+   {
+    "dep": "Bromatología",
+    "num": "2125"
+   },
+   {
+    "dep": "Desinsectización",
+    "num": "2130"
+   },
+   {
+    "dep": "Fiscales a caballos",
+    "num": "2140"
+   },
+   {
+    "dep": "RUNAEV",
+    "num": "2150"
+   },
+   {
+    "dep": "Recolección",
+    "num": "2300"
+   }
+  ]
+ },
+ {
+  "section": "Desarrollo Social",
+  "entries": [
+   {
+    "dep": "Dirección",
+    "num": "4100"
+   },
+   {
+    "dep": "Secretaria Desarrollo Social",
+    "num": "4110"
+   },
+   {
+    "dep": "Viviendas",
+    "num": "4115"
+   },
+   {
+    "dep": "Género",
+    "num": "4120"
+   },
+   {
+    "dep": "Carné de Manipulación",
+    "num": "4125"
+   },
+   {
+    "dep": "Area Alimentación INDA",
+    "num": "4130"
+   },
+   {
+    "dep": "Alimentación",
+    "num": "4135"
+   },
+   {
+    "dep": "Expedientes",
+    "num": "4140"
+   },
+   {
+    "dep": "Políticas Públicas",
+    "num": "4145"
+   },
+   {
+    "dep": "Ficha Médica",
+    "num": "4150"
+   },
+   {
+    "dep": "Policlínica",
+    "num": "4155"
+   },
+   {
+    "dep": "Alojamiento",
+    "num": "4200"
+   },
+   {
+    "dep": "División Salud",
+    "num": "4160"
+   },
+   {
+    "dep": "Comedor 51",
+    "num": "4300"
+   },
+   {
+    "dep": "Comedor 51",
+    "num": "4301"
+   },
+   {
+    "dep": "Deposito Central",
+    "num": "4302"
+   },
+   {
+    "dep": "Comedor 68",
+    "num": "4310"
+   },
+   {
+    "dep": "Policlinica Ayui",
+    "num": "4210"
+   },
+   {
+    "dep": "Farmacia Policlínica Ayui",
+    "num": "4215"
+   },
+   {
+    "dep": "Merendero Ayui",
+    "num": "4315"
+   },
+   {
+    "dep": "Merendero Pintadito",
+    "num": "4320"
+   },
+   {
+    "dep": "Policlínica Pintadito",
+    "num": "4220"
+   },
+   {
+    "dep": "Centro Cercanias Pintadito",
+    "num": "4225"
+   },
+   {
+    "dep": "Policlinica Fabini",
+    "num": "4270"
+   },
+   {
+    "dep": "Policlinica Ejido",
+    "num": "4230"
+   },
+   {
+    "dep": "Policlínica Catalá",
+    "num": "4240"
+   },
+   {
+    "dep": "Merendero Ejido",
+    "num": "4330"
+   }
+  ]
+ },
+ {
+  "section": "BELLA UNION",
+  "entries": [
+   {
+    "dep": "Alcalde",
+    "num": "6105"
+   },
+   {
+    "dep": "Sala de Reuniones",
+    "num": "6106"
+   },
+   {
+    "dep": "Registro Civil",
+    "num": "6108"
+   },
+   {
+    "dep": "Asesoría Técnica",
+    "num": "6109"
+   },
+   {
+    "dep": "Asesoría del Alcalde",
+    "num": "6110"
+   },
+   {
+    "dep": "Tributos",
+    "num": "6112"
+   },
+   {
+    "dep": "Tributos",
+    "num": "6113"
+   },
+   {
+    "dep": "Contaduría",
+    "num": "6115"
+   },
+   {
+    "dep": "Tesoreria",
+    "num": "6116"
+   },
+   {
+    "dep": "Secretaria",
+    "num": "6118"
+   },
+   {
+    "dep": "Reguladora",
+    "num": "6119"
+   },
+   {
+    "dep": "Liquidaciones",
+    "num": "6121"
+   },
+   {
+    "dep": "Personal",
+    "num": "6123"
+   },
+   {
+    "dep": "Personal",
+    "num": "6124"
+   },
+   {
+    "dep": "Arquitectura",
+    "num": "6126"
+   },
+   {
+    "dep": "Tierras",
+    "num": "6127"
+   },
+   {
+    "dep": "Serenos Municipio",
+    "num": "6130"
+   },
+   {
+    "dep": "Jurídica",
+    "num": "6131"
+   },
+   {
+    "dep": "Higiene",
+    "num": "6132"
+   },
+   {
+    "dep": "Notarial",
+    "num": "6133"
+   },
+   {
+    "dep": "Adquisiciones",
+    "num": "6134"
+   },
+   {
+    "dep": "Adquisiciones",
+    "num": "6135"
+   },
+   {
+    "dep": "Consejo",
+    "num": "6137"
+   },
+   {
+    "dep": "Consejo",
+    "num": "6138"
+   },
+   {
+    "dep": "Cultura Dirección",
+    "num": "6140"
+   },
+   {
+    "dep": "Casa de Cultura",
+    "num": "6141"
+   },
+   {
+    "dep": "Syso",
+    "num": "6143"
+   },
+   {
+    "dep": "Turismo",
+    "num": "6146"
+   },
+   {
+    "dep": "Comedor 75",
+    "num": "6147"
+   },
+   {
+    "dep": "Centro de cercanias Cuareim",
+    "num": "6148"
+   },
+   {
+    "dep": "Brigada Transito",
+    "num": "6150"
+   },
+   {
+    "dep": "Brigada Transito",
+    "num": "6151"
+   },
+   {
+    "dep": "Transito",
+    "num": "6152"
+   },
+   {
+    "dep": "Transito",
+    "num": "6153"
+   },
+   {
+    "dep": "Transito",
+    "num": "6154"
+   },
+   {
+    "dep": "Desarrollo Social",
+    "num": "6160"
+   },
+   {
+    "dep": "Desarrollo Social",
+    "num": "6161"
+   },
+   {
+    "dep": "Vivienda Social",
+    "num": "6162"
+   },
+   {
+    "dep": "Dirección Corralón",
+    "num": "6170"
+   },
+   {
+    "dep": "Infraestructura",
+    "num": "6171"
+   },
+   {
+    "dep": "Mecánica",
+    "num": "6172"
+   },
+   {
+    "dep": "Almacenes",
+    "num": "6173"
+   },
+   {
+    "dep": "Salubridad e higiene",
+    "num": "6174"
+   },
+   {
+    "dep": "sereno corralón",
+    "num": "6175"
+   },
+   {
+    "dep": "Cementerio",
+    "num": "6176"
+   },
+   {
+    "dep": "Policlinica Las Piedras",
+    "num": "47793533"
+   },
+   {
+    "dep": "Policlinica Cuareim",
+    "num": "47794669"
+   }
+  ]
+ },
+ {
+  "section": "TOMAS GOMENSORO",
+  "entries": [
+   {
+    "dep": "Alcalde",
+    "num": "6200"
+   },
+   {
+    "dep": "Secretaria alcalde",
+    "num": "6201"
+   },
+   {
+    "dep": "Contaduria",
+    "num": "6203"
+   },
+   {
+    "dep": "Tesoreria",
+    "num": "6204"
+   },
+   {
+    "dep": "Transito",
+    "num": "6206"
+   },
+   {
+    "dep": "Transito",
+    "num": "6207"
+   },
+   {
+    "dep": "Tributos",
+    "num": "6209"
+   },
+   {
+    "dep": "Tributos",
+    "num": "6210"
+   },
+   {
+    "dep": "Personal",
+    "num": "6212"
+   },
+   {
+    "dep": "contaduría",
+    "num": "6214"
+   },
+   {
+    "dep": "Tesoreria",
+    "num": "6215"
+   },
+   {
+    "dep": "Adquisiciónes",
+    "num": "6217"
+   },
+   {
+    "dep": "Salubridad e higiene",
+    "num": "6220"
+   }
+  ]
+ },
+ {
+  "section": "BALTASAR BRUM",
+  "entries": [
+   {
+    "dep": "Alcalde",
+    "num": "6300"
+   },
+   {
+    "dep": "Secretaria alcalde",
+    "num": "6301"
+   },
+   {
+    "dep": "Consejo",
+    "num": "6303"
+   },
+   {
+    "dep": "Tributos",
+    "num": "6305"
+   },
+   {
+    "dep": "Tierra",
+    "num": "6307"
+   },
+   {
+    "dep": "Adquisiciones",
+    "num": "6308"
+   },
+   {
+    "dep": "Personal",
+    "num": "6309"
+   },
+   {
+    "dep": "Notarial",
+    "num": "6310"
+   },
+   {
+    "dep": "Contaduria",
+    "num": "6311"
+   },
+   {
+    "dep": "Registro civil",
+    "num": "6313"
+   },
+   {
+    "dep": "Desarrollo social",
+    "num": "6314"
+   },
+   {
+    "dep": "Transito",
+    "num": "6316"
+   },
+   {
+    "dep": "Brigada",
+    "num": "6317"
+   },
+   {
+    "dep": "Paniol",
+    "num": "6318"
+   },
+   {
+    "dep": "Comedor",
+    "num": "6319"
+   },
+   {
+    "dep": "Cultura",
+    "num": "6320"
+   }
+  ]
+ },
+ {
+  "section": "BERNABE RIVERA",
+  "entries": [
+   {
+    "dep": "Cac",
+    "num": "47702119"
+   },
+   {
+    "dep": "Cac",
+    "num": "47702798"
+   }
+  ]
+ }
+]
