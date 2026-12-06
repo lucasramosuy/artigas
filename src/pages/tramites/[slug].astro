@@ -33,7 +33,7 @@ const resto = tramites.filter((x) => x.slug !== t.slug).slice(0, 3);
       </div>
       <p class="spec mt-6">Nota — <span data-i18n={`t.${t.slug}.nota`}>{t.nota}</span></p>
     </div>
-    <aside class="space-y-0 border-[3px] border-ink h-max">
+    <aside class="space-y-0 border-[3px] border-ink h-max lg:sticky lg:top-6">
       <div class="bg-ink text-amatista p-4 font-display uppercase text-[15px] tracking-wide" data-i18n="t.ficha">Ficha del trámite</div>
       <div class="bg-paper p-4" style="border-top:none">
         <p class="tag opacity-60 mb-1" data-i18n="t.costo">Costo</p>

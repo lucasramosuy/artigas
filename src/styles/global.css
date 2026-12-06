@@ -67,6 +67,18 @@ a.crow:hover, .crow:has(a.stretched:hover) { background: var(--color-stone); }
 .prose-art ul li { padding-left: 1.4em; position: relative; margin-bottom: .45em; line-height: 1.5; }
 .prose-art ul li::before { content: ""; position: absolute; left: 0; top: .5em; width: .7em; height: 3px; background: var(--color-ink); }
 
+
+/* ---- pasada UX ---- */
+::selection { background: var(--color-ink); color: var(--color-amatista); }
+.gcells { display: grid; border: 3px solid var(--color-ink); background: var(--color-ink); gap: 3px; }
+.gcells > * { background: var(--color-paper); }
+.chip { display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border: 3px solid var(--color-ink); border-radius: 3px; padding: 9px 14px; transition: background .15s, color .15s; }
+.chip:hover { background: var(--color-ink); color: var(--color-amatista); }
+.sec-dir + .sec-dir { border-top: none; }
+.sec-dir summary { transition: background .15s; }
+.sec-dir summary:hover { background: var(--color-stone); }
+.btn-ink, .btn-out, .go { transition: background .15s, color .15s; }
+
 /* ---- accesibilidad ---- */
 .skip { position: absolute; left: -9999px; top: 0; z-index: 60; }
 .skip:focus-visible { left: 10px; top: 10px; background: var(--color-ink); color: var(--color-amatista); font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 10px 14px; border-radius: 3px; }

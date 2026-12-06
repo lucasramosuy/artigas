@@ -109,5 +109,7 @@ const idx = {
       if (!hay) { estado.style.display = ""; estado.dataset.i18n = "buscar.none"; estado.textContent = document.documentElement.lang === "pt-BR" ? "Nada encontrado para essa busca — tente outra palavra." : "Nada encontrado para esa búsqueda — probá con otra palabra."; }
     }
     q.addEventListener("input", buscar);
+    const ini = new URLSearchParams(location.search).get("q");
+    if (ini) { q.value = ini; buscar(); }
   </script>
 </Base>

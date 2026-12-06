@@ -21,6 +21,15 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("es-UY", { day: "2-dig
       <span data-i18n="home.lede">La ciudad que se cruza a pie ahora tiene una web a la altura:</span>
       <b class="bg-ink text-amatista px-1.5 py-0.5" data-i18n="home.ledeb">trámites, pagos y normas sin aduana.</b>
     </p>
+    <div class="mt-8 relative z-10">
+      <p class="tag mb-3" data-i18n="home.qk">Hacé esto ahora</p>
+      <div class="flex flex-wrap gap-2.5">
+        <a class="chip" href="/tramites/permiso-de-conducir/" data-i18n="home.q1">Permiso de conducir</a>
+        <a class="chip" href="/pagos/" data-i18n="home.q2">Pagar contribución</a>
+        <a class="chip" href="/gobierno-abierto/licitaciones/" data-i18n="home.q3">Licitaciones abiertas</a>
+        <a class="chip" href="/contacto/" data-i18n="home.q4">Internos telefónicos</a>
+      </div>
+    </div>
     <p class="spec mt-7 relative z-10">Ejemplar N° 001 — <b>Amatista</b> · SiO₂ · Yacimientos Zona Catalán · Capital Nacional de la Amatista</p>
     <div class="font-mono text-[11px] leading-loose font-bold tracking-[.08em] mt-6 sm:absolute sm:right-5 sm:bottom-14 sm:text-right sm:mt-0 relative z-10">
       <span class="block" data-i18n="home.s1">Triple frontera: UY · BR · AR</span>
@@ -41,9 +50,9 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("es-UY", { day: "2-dig
       <h2 class="h-display text-[clamp(26px,4vw,44px)]"><span data-i18n="home.news1">Últimas</span> <span class="out" data-i18n="home.news2">noticias</span></h2>
       <a href="/noticias/" class="tag underline underline-offset-4 decoration-2 whitespace-nowrap" data-i18n="home.allnews">Ver todas →</a>
     </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-0 border-[3px] border-ink bg-ink">
-      {noticias.slice(0, 4).map((n, i) => (
-        <a href="/noticias/" class="bg-paper p-5 flex flex-col gap-3 hover:bg-stone transition-colors" style={i > 0 ? "border-left:3px solid #17111F" : ""}>
+    <div class="gcells sm:grid-cols-2 lg:grid-cols-4">
+      {noticias.slice(0, 4).map((n) => (
+        <a href="/noticias/" class="p-5 flex flex-col gap-3 hover:bg-stone transition-colors">
           <span class="tag text-amatista-d">{fmt(n.date)}</span>
           <span class="font-display text-[15px] leading-snug uppercase">{n.title}</span>
         </a>

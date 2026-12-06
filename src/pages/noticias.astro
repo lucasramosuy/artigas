@@ -11,9 +11,9 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("es-UY", { day: "2-dig
     <p class="spec mt-6">1.980 noticias publicadas · <b>muestra: últimas 8</b></p>
   </section>
   <section class="max-w-[1180px] mx-auto px-5 pb-16">
-    <div class="grid sm:grid-cols-2 gap-0 border-[3px] border-ink">
-      {noticias.map((n, i) => (
-        <a href={n.link} target="_blank" rel="noopener" class="bg-paper p-6 flex flex-col gap-3 hover:bg-stone transition-colors not-card">
+    <div class="gcells sm:grid-cols-2">
+      {noticias.map((n) => (
+        <a href={n.link} target="_blank" rel="noopener" class="p-6 flex flex-col gap-3 hover:bg-stone transition-colors">
           <span class="tag text-amatista-d capitalize">{fmt(n.date)}</span>
           <span class="font-display text-[16px] leading-snug uppercase">{n.title}</span>
           {n.excerpt && <span class="text-[13.5px] text-[#4a4158] leading-relaxed">{n.excerpt.slice(0, 140)}…</span>}
@@ -22,12 +22,4 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("es-UY", { day: "2-dig
       ))}
     </div>
   </section>
-  <style>
-    .not-card { border-top: 3px solid #17111F; }
-    @media (min-width: 640px) {
-      .not-card:nth-child(odd) { border-right: 3px solid #17111F; }
-      .not-card:nth-child(-n+2) { border-top: none; }
-    }
-    @media (max-width: 639px) { .not-card:first-child { border-top: none; } }
-  </style>
 </Base>

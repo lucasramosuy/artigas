@@ -141,7 +141,7 @@
   "pagos.p3d": "Taxas de permissão para dirigir e multas.",
   "pagos.p4t": "Cemitério",
   "pagos.p4d": "Manutenção anual de parcelas e nichos.",
-  "pagos.vertasa": "Ver taxa",
+  "pagos.vertasa": "Consultar",
   "gobhub.k": "C-03 · A casa de vidro",
   "gobhub.l1": "Governo",
   "gobhub.l2": "aberto.",
@@ -338,5 +338,10 @@
   "buscar.loading": "Carregando o arquivo de normas…",
   "home.ledeb": "trâmites, pagamentos e normas sem aduana.",
   "home.s3b": "habitantes",
-  "nav.menu": "Menu"
+  "nav.menu": "Menu",
+  "home.qk": "Faça isso agora",
+  "home.q1": "Permissão para dirigir",
+  "home.q2": "Pagar contribuição",
+  "home.q3": "Licitações abertas",
+  "home.q4": "Ramais telefônicos"
 }
