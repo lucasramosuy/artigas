@@ -43,15 +43,17 @@ const nav = [
   <header class="border-b-[3px] border-ink">
     <div class="max-w-[1180px] mx-auto flex justify-between items-center gap-4 px-5 py-4">
       <a href="/" class="font-display text-[15px] tracking-[.14em] uppercase leading-tight">Intendencia<br class="sm:hidden" /> de Artigas</a>
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" id="menu-btn" class="sm:hidden border-[3px] border-ink rounded px-2.5 py-1 leading-none font-bold text-[15px]" aria-expanded="false" aria-controls="nav-list">
-          <span class="sr-only" data-i18n="nav.menu">Menú</span>
-          <span aria-hidden="true">≡</span>
-        </button>
-        <a href="/buscar/" class="btn-out !py-1.5 !px-3 !text-[11px] !border-2 font-mono" data-i18n="common.buscar">Buscar</a>
-        <div class="flex border-[3px] border-ink rounded overflow-hidden font-mono font-bold text-[11px]" role="group" aria-label="Idioma / Idioma">
-          <button type="button" class="lang-btn px-2.5 py-1.5" data-lang="es" aria-label="Español">ES</button>
-          <button type="button" class="lang-btn px-2.5 py-1.5 border-l-[3px] border-ink" data-lang="pt" aria-label="Português">PT</button>
+      <div class="flex items-center gap-3">
+        <div class="flex border-[3px] border-ink rounded overflow-hidden font-mono font-bold text-[11px] leading-none">
+          <button type="button" id="menu-btn" class="sm:hidden px-2.5 py-2 border-r-[3px] border-ink" aria-expanded="false" aria-controls="nav-list">
+            <span class="sr-only" data-i18n="nav.menu">Menú</span>
+            <span aria-hidden="true">≡</span>
+          </button>
+          <a href="/buscar/" class="px-3 py-2 border-r-[3px] border-ink hover:bg-ink hover:text-amatista" data-i18n="common.buscar">Buscar</a>
+          <div class="flex" role="group" aria-label="Idioma / Idioma">
+            <button type="button" class="lang-btn px-2.5 py-2" data-lang="es" aria-label="Español">ES</button>
+            <button type="button" class="lang-btn px-2.5 py-2 border-l-[3px] border-ink" data-lang="pt" aria-label="Português">PT</button>
+          </div>
         </div>
         <span class="bg-ink text-amatista font-mono font-bold text-[11px] sm:text-xs px-3.5 py-2 rounded tracking-[.1em] whitespace-nowrap hidden sm:inline">RUTA 30 · KM 0</span>
       </div>
