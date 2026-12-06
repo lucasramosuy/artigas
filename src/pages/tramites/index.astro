@@ -1,0 +1,50 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import tramites from "../../data/tramites.json";
+---
+<Base title="Trámites y servicios" current="tramites">
+  <PageHero
+    kicker="C-01 · Mesa de entradas digital"
+    lines={[{ text: "Trámites" }, { text: "sin fila.", style: "rev" }]}
+    lede="Todos los trámites del departamento con requisitos, costos y horarios al frente. Buscá el tuyo."
+    spec="8 trámites publicados · <b>requisitos verificados</b> · PDFs directos"
+  />
+
+  <section class="max-w-[1180px] mx-auto px-5 pb-16">
+    <label class="block mb-6">
+      <span class="tag block mb-2">Buscá tu trámite</span>
+      <input id="q" type="search" class="field" placeholder="Ej.: conducir, carné, contribución…" autocomplete="off" />
+    </label>
+    <div id="lista">
+      {tramites.map((t) => (
+        <div class="crow" data-q={`${t.title} ${t.desc} ${t.categoria}`.toLowerCase()}>
+          <span class="code">{t.code}</span>
+          <div class="min-w-0">
+            <h2 class="text-[clamp(19px,2.4vw,30px)]"><a href={`/tramites/${t.slug}/`}>{t.title}</a></h2>
+            <p class="text-[13.5px] text-[#4a4158] mt-2 max-w-[520px]">{t.desc}</p>
+            <p class="tag mt-2 opacity-70">{t.categoria}</p>
+          </div>
+          <a class="go" href={`/tramites/${t.slug}/`}>Requisitos</a>
+        </div>
+      ))}
+    </div>
+    <p id="vacio" class="hidden spec">Sin resultados — probá con otra palabra</p>
+  </section>
+
+  <script>
+    const q = document.getElementById("q") as HTMLInputElement;
+    const rows = [...document.querySelectorAll<HTMLElement>("#lista [data-q]")];
+    const vacio = document.getElementById("vacio")!;
+    q?.addEventListener("input", () => {
+      const v = q.value.trim().toLowerCase();
+      let vis = 0;
+      rows.forEach((r) => {
+        const show = !v || (r.dataset.q || "").includes(v);
+        r.style.display = show ? "" : "none";
+        if (show) vis++;
+      });
+      vacio.classList.toggle("hidden", vis > 0);
+    });
+  </script>
+</Base>

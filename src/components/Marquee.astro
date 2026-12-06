@@ -1,0 +1,10 @@
+---
+interface Props { items: string[]; dark?: boolean; }
+const { items, dark = true } = Astro.props;
+const row = [...items, ...items, ...items, ...items];
+---
+<div class:list={["overflow-hidden py-5", dark ? "bg-ink text-amatista" : "bg-transparent text-ink"]}>
+  <div class="marq text-[clamp(22px,5.6vw,50px)]">
+    {row.map((t) => <span>{t}</span>)}
+  </div>
+</div>

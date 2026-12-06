@@ -1,0 +1,59 @@
+---
+import "@fontsource/archivo/500.css";
+import "@fontsource/archivo/700.css";
+import "@fontsource/archivo-black/index.css";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
+import "../styles/global.css";
+import Bridge from "../components/Bridge.astro";
+
+interface Props { title: string; description?: string; current?: string; }
+const { title, description = "Propuesta de rediseño del sitio de la Intendencia de Artigas.", current = "" } = Astro.props;
+const nav = [
+  { href: "/tramites/", label: "Trámites", key: "tramites" },
+  { href: "/pagos/", label: "Pagos", key: "pagos" },
+  { href: "/gobierno-abierto/", label: "Gobierno Abierto", key: "gobierno" },
+  { href: "/transparencia/", label: "Transparencia", key: "transparencia" },
+  { href: "/turismo/", label: "Turismo", key: "turismo" },
+  { href: "/noticias/", label: "Noticias", key: "noticias" },
+  { href: "/contacto/", label: "Contacto", key: "contacto" },
+];
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} — Intendencia de Artigas</title>
+  <meta name="description" content={description} />
+</head>
+<body class="overflow-x-hidden">
+  <header class="border-b-[3px] border-ink">
+    <div class="max-w-[1180px] mx-auto flex justify-between items-center gap-4 px-5 py-4">
+      <a href="/" class="font-display text-[15px] tracking-[.14em] uppercase leading-tight">Intendencia<br class="sm:hidden" /> de Artigas</a>
+      <span class="bg-ink text-amatista font-mono font-bold text-[11px] sm:text-xs px-3.5 py-2 rounded tracking-[.1em] whitespace-nowrap">RUTA 30 · KM 0</span>
+    </div>
+    <nav class="border-t-[3px] border-ink">
+      <div class="max-w-[1180px] mx-auto px-5 flex gap-6 overflow-x-auto">
+        {nav.map((n) => (
+          <a class="navlink" href={n.href} aria-current={current === n.key ? "page" : undefined}>{n.label}</a>
+        ))}
+      </div>
+    </nav>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="bg-ink text-amatista">
+    <div class="max-w-[1180px] mx-auto px-5 pt-14 pb-2">
+      <Bridge color="#8E6FC8" />
+    </div>
+    <div class="max-w-[1180px] mx-auto px-5 py-6 flex flex-wrap justify-between gap-3 font-mono text-[10px] tracking-[.16em] uppercase border-t-2 border-amatista/40 mt-6">
+      <span>Intendencia de Artigas</span>
+      <span>Av. Lecueder 455</span>
+      <span>artigas.gub.uy</span>
+      <span>30°28'S — 56°28'W</span>
+    </div>
+  </footer>
+</body>
+</html>

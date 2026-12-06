@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import Lane from "../../components/Lane.astro";
+import tramites from "../../data/tramites.json";
+
+export function getStaticPaths() {
+  return tramites.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+const resto = tramites.filter((x) => x.slug !== t.slug).slice(0, 3);
+---
+<Base title={t.title} current="tramites">
+  <section class="max-w-[1180px] mx-auto px-5 pt-12 pb-10">
+    <a href="/tramites/" class="tag underline underline-offset-4 decoration-2">← Todos los trámites</a>
+    <div class="mt-6 flex items-start gap-4 flex-wrap">
+      <span class="code !text-[16px]" style="font-family:var(--font-display);background:var(--color-ink);color:var(--color-amatista);padding:8px 12px;border-radius:3px">{t.code}</span>
+      <h1 class="h-display text-[clamp(30px,5.4vw,72px)] max-w-[16ch]">{t.title}<span class="text-amatista-d">.</span></h1>
+    </div>
+    <p class="mt-6 text-[17px] leading-relaxed max-w-[520px] font-medium">{t.desc}</p>
+    <div class="mt-8"><Lane left="Inicio" mid={t.categoria} right={t.code} /></div>
+  </section>
+
+  <section class="max-w-[1180px] mx-auto px-5 pb-16 grid lg:grid-cols-[1fr_340px] gap-10">
+    <div>
+      <h2 class="h-display text-[clamp(22px,3vw,34px)] mb-5">Requisitos</h2>
+      <div class="border-[3px] border-ink">
+        {t.requisitos.map((r, i) => (
+          <div class="flex gap-4 bg-paper p-4 items-start" style={i > 0 ? "border-top:3px solid #17111F" : ""}>
+            <span class="font-mono font-bold text-[12px] bg-ink text-amatista px-2 py-1 rounded">{String(i + 1).padStart(2, "0")}</span>
+            <p class="text-[15px] leading-relaxed">{r}</p>
+          </div>
+        ))}
+      </div>
+      <p class="spec mt-6">Nota — {t.nota}</p>
+    </div>
+    <aside class="space-y-0 border-[3px] border-ink h-max">
+      <div class="bg-ink text-amatista p-4 font-display uppercase text-[15px] tracking-wide">Ficha del trámite</div>
+      <div class="bg-paper p-4" style="border-top:none">
+        <p class="tag opacity-60 mb-1">Costo</p>
+        <p class="text-[14px] leading-relaxed">{t.costo}</p>
+      </div>
+      <div class="bg-paper p-4" style="border-top:3px solid #17111F">
+        <p class="tag opacity-60 mb-1">Horario</p>
+        <p class="text-[14px] leading-relaxed">{t.horario}</p>
+      </div>
+      <div class="bg-paper p-4" style="border-top:3px solid #17111F">
+        <p class="tag opacity-60 mb-1">Dónde</p>
+        <p class="text-[14px] leading-relaxed">{t.lugar}</p>
+      </div>
+      <div class="p-4 bg-paper" style="border-top:3px solid #17111F">
+        <a href="/pagos/" class="btn-ink w-full text-center block">Pagar tasa en línea</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="max-w-[1180px] mx-auto px-5 pb-16">
+    <h2 class="h-display text-[clamp(22px,3vw,34px)] mb-5">Otros <span class="out">trámites</span></h2>
+    {resto.map((r) => (
+      <div class="crow">
+        <span class="code">{r.code}</span>
+        <div class="min-w-0"><h3 class="text-[clamp(17px,2vw,24px)]"><a href={`/tramites/${r.slug}/`}>{r.title}</a></h3></div>
+        <a class="go" href={`/tramites/${r.slug}/`}>Ver</a>
+      </div>
+    ))}
+  </section>
+</Base>

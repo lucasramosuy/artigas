@@ -1,0 +1,127 @@
+[
+  {
+    "slug": "permiso-de-conducir",
+    "code": "T-01",
+    "title": "Permiso Único Nacional de Conducir",
+    "desc": "Primera obtención, renovación y duplicado. Examen teórico y práctico en la Intendencia.",
+    "categoria": "Tránsito",
+    "requisitos": [
+      "Cédula de identidad vigente (mayores de 18 años).",
+      "Certificado de aptitud física emitido por médico habilitado (vigencia 60 días).",
+      "Libreta de tránsito al día (para renovaciones).",
+      "Aprobar examen teórico y práctico en la sede de Tránsito."
+    ],
+    "costo": "Según categoría (A–E). Consultar valor vigente en mesa de entradas o en Pagos en línea.",
+    "horario": "Lunes a viernes, 8:00 a 14:00. Exámenes teóricos: martes y jueves 9:00.",
+    "lugar": "Dirección de Tránsito — Av. Lecueder 455, Artigas.",
+    "nota": "El permiso tiene validez nacional y se retira personalmente con cédula."
+  },
+  {
+    "slug": "contribucion-inmobiliaria",
+    "code": "T-02",
+    "title": "Contribución Inmobiliaria",
+    "desc": "Consulta de deuda, recibo digital y pago de contribución urbana y rural.",
+    "categoria": "Tributos",
+    "requisitos": [
+      "Número de padrón (figura en cualquier recibo anterior).",
+      "Para descuentos por jubilado o contribuyente cumplidor: presentar constancia en Tesorería."
+    ],
+    "costo": "10 cuotas anuales. Descuento por pago al contado y por buen contribuyente.",
+    "horario": "Tesorería: lunes a viernes, 8:00 a 18:00. En línea: 24 horas.",
+    "lugar": "Tesorería General — Av. Lecueder 455, Artigas.",
+    "nota": "El recibo digital tiene la misma validez que el impreso."
+  },
+  {
+    "slug": "habilitaciones",
+    "code": "T-03",
+    "title": "Habilitación de Comercios y Empresas",
+    "desc": "Apertura, renovación anual y cambio de rubro de locales comerciales e industriales.",
+    "categoria": "Comercio",
+    "requisitos": [
+      "Cédula y RUT del titular.",
+      "Constancia de bomberos y bromatología según rubro.",
+      "Contrato de arrendamiento o título de propiedad del local.",
+      "Planos aprobados por Arquitectura y Obras Urbanas (locales nuevos)."
+    ],
+    "costo": "Tasa anual según rubro y superficie.",
+    "horario": "Lunes a viernes, 8:00 a 14:00.",
+    "lugar": "División Habilitaciones — Av. Lecueder 455, Artigas.",
+    "nota": "La renovación vence el 31 de marzo de cada año; fuera de plazo genera recargos."
+  },
+  {
+    "slug": "carne-de-manipulador",
+    "code": "T-04",
+    "title": "Carné de Manipulador de Alimentos",
+    "desc": "Obligatorio para quienes elaboran, manipulan o venden alimentos.",
+    "categoria": "Bromatología",
+    "requisitos": [
+      "Cédula de identidad.",
+      "Certificado médico (vigencia menor a 30 días).",
+      "Aprobar el curso de manipulación higiénica de alimentos."
+    ],
+    "costo": "Tasa única por emisión y renovación.",
+    "horario": "Cursos: consultar cronograma mensual en Bromatología.",
+    "lugar": "División Bromatología — Av. Lecueder 455, Artigas.",
+    "nota": "Vigencia de 1 año en todo el departamento. Sin carné vigente no se habilitan comercios de alimentos."
+  },
+  {
+    "slug": "examen-teorico",
+    "code": "T-05",
+    "title": "Examen Teórico de Conducir",
+    "desc": "Instancia escrita para la obtención del permiso. Material de estudio y fechas.",
+    "categoria": "Tránsito",
+    "requisitos": [
+      "Tener iniciado el trámite del Permiso Único Nacional de Conducir.",
+      "Certificado médico vigente."
+    ],
+    "costo": "Incluido en la tasa del permiso.",
+    "horario": "Martes y jueves, 9:00. Llegar 15 minutos antes con cédula.",
+    "lugar": "Dirección de Tránsito — Av. Lecueder 455, Artigas.",
+    "nota": "El manual del conductor está disponible para descargar en PDF."
+  },
+  {
+    "slug": "parcelas-cementerio",
+    "code": "T-06",
+    "title": "Parcelas en Cementerio Central",
+    "desc": "Compra, cesión y mantenimiento de parcelas y nichos.",
+    "categoria": "Servicios",
+    "requisitos": [
+      "Cédula de identidad del solicitante.",
+      "Para cesiones: formulario firmado por ambas partes ante escribano."
+    ],
+    "costo": "Según sector y tipo de parcela. Consultar valores vigentes.",
+    "horario": "Administración del cementerio: lunes a viernes, 8:00 a 12:00.",
+    "lugar": "Cementerio Central — Ruta 30 km 1, Artigas.",
+    "nota": "El mantenimiento anual puede abonarse en Pagos en línea."
+  },
+  {
+    "slug": "oportunidades-laborales",
+    "code": "T-07",
+    "title": "Llamados y Oportunidades Laborales",
+    "desc": "Concursos abiertos, llamados laborales de los municipios y listas de prelación.",
+    "categoria": "RRHH",
+    "requisitos": [
+      "Revisar las bases de cada llamado: requisitos, plazos y documentación varían.",
+      "Inscripción con cédula y constancias que indique la base."
+    ],
+    "costo": "Sin costo.",
+    "horario": "Según el plazo de cada llamado publicado.",
+    "lugar": "En línea y en mesa de entradas — Av. Lecueder 455, Artigas.",
+    "nota": "Los llamados de Bella Unión, Baltasar Brum y Tomás Gomensoro se publican en la misma sección."
+  },
+  {
+    "slug": "seguridad-salud-ocupacional",
+    "code": "T-08",
+    "title": "Seguridad y Salud Ocupacional",
+    "desc": "Inspecciones, denuncias y asesoramiento para empresas y trabajadores.",
+    "categoria": "Trabajo",
+    "requisitos": [
+      "Para denuncias: datos de la empresa y descripción de la situación (puede ser anónima).",
+      "Para asesoramiento: solicitar entrevista por teléfono o mesa de entradas."
+    ],
+    "costo": "Sin costo.",
+    "horario": "Lunes a viernes, 8:00 a 14:00.",
+    "lugar": "División Seguridad y Salud Ocupacional — Av. Lecueder 455, Artigas.",
+    "nota": "Las inspecciones a obra se coordinan con Arquitectura y Obras Urbanas."
+  }
+]
