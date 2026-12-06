@@ -43,7 +43,11 @@ const nav = [
   <header class="border-b-[3px] border-ink">
     <div class="max-w-[1180px] mx-auto flex justify-between items-center gap-4 px-5 py-4">
       <a href="/" class="font-display text-[15px] tracking-[.14em] uppercase leading-tight">Intendencia<br class="sm:hidden" /> de Artigas</a>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="menu-btn" class="sm:hidden border-[3px] border-ink rounded px-2.5 py-1 leading-none font-bold text-[15px]" aria-expanded="false" aria-controls="nav-list">
+          <span class="sr-only" data-i18n="nav.menu">Menú</span>
+          <span aria-hidden="true">≡</span>
+        </button>
         <a href="/buscar/" class="btn-out !py-1.5 !px-3 !text-[11px] !border-2 font-mono" data-i18n="common.buscar">Buscar</a>
         <div class="flex border-[3px] border-ink rounded overflow-hidden font-mono font-bold text-[11px]" role="group" aria-label="Idioma / Idioma">
           <button type="button" class="lang-btn px-2.5 py-1.5" data-lang="es" aria-label="Español">ES</button>
@@ -52,13 +56,9 @@ const nav = [
         <span class="bg-ink text-amatista font-mono font-bold text-[11px] sm:text-xs px-3.5 py-2 rounded tracking-[.1em] whitespace-nowrap hidden sm:inline">RUTA 30 · KM 0</span>
       </div>
     </div>
-    <nav aria-label="Secciones" class="border-t-[3px] border-ink">
+    <nav aria-label="Secciones" id="nav" class="sm:border-t-[3px] sm:border-ink">
       <div class="max-w-[1180px] mx-auto px-5">
-        <button type="button" id="menu-btn" class="sm:hidden w-full flex items-center justify-between py-3.5 font-mono font-bold text-[11px] tracking-[.18em] uppercase" aria-expanded="false" aria-controls="nav-list">
-          <span data-i18n="nav.menu">Menú</span>
-          <span aria-hidden="true" class="border-[3px] border-ink rounded px-2 py-0.5 leading-none">≡</span>
-        </button>
-        <div id="nav-list" class="hidden flex-col sm:flex sm:flex-row sm:flex-wrap sm:gap-x-6">
+        <div id="nav-list" class="hidden flex-col pt-2 sm:pt-0 sm:flex sm:flex-row sm:flex-wrap sm:gap-x-6">
           {nav.map((n) => (
             <a class="navlink" href={n.href} aria-current={current === n.key ? "page" : undefined} data-i18n={`nav.${n.key}`}>{n.label}</a>
           ))}
@@ -115,9 +115,18 @@ const nav = [
           var open = nl.classList.toggle("hidden");
           nl.classList.toggle("flex", !open);
           mb.setAttribute("aria-expanded", open ? "false" : "true");
+          document.getElementById("nav").classList.toggle("border-t-[3px]", !open);
+          document.getElementById("nav").classList.toggle("border-ink", !open);
+          mb.classList.toggle("bg-ink", !open);
+          mb.classList.toggle("text-amatista", !open);
         });
         nl.addEventListener("click", function (e) {
-          if (e.target.closest("a")) { nl.classList.add("hidden"); nl.classList.remove("flex"); mb.setAttribute("aria-expanded", "false"); }
+          if (e.target.closest("a")) {
+            nl.classList.add("hidden"); nl.classList.remove("flex");
+            mb.setAttribute("aria-expanded", "false");
+            document.getElementById("nav").classList.remove("border-t-[3px]", "border-ink");
+            mb.classList.remove("bg-ink", "text-amatista");
+          }
         });
       }
     })();
