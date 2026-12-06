@@ -1,0 +1,24 @@
+---
+import Crystal from "./Crystal.astro";
+interface Props {
+  kicker: string;
+  lines: { text: string; style?: "solid" | "rev" | "out" }[];
+  lede?: string;
+  spec?: string;
+  crystal?: boolean;
+}
+const { kicker, lines, lede, spec, crystal = false } = Astro.props;
+---
+<section class="relative max-w-[1180px] mx-auto px-5 pt-14 pb-10 sm:pt-16">
+  {crystal && <Crystal class="absolute -right-4 sm:-right-8 top-0 w-[150px] sm:w-[300px] opacity-50 sm:opacity-95 pointer-events-none" />}
+  <p class="tag mb-5 relative z-10">{kicker}</p>
+  <h1 class="h-display text-[clamp(38px,7.6vw,106px)] relative z-10">
+    {lines.map((l) => (
+      <span class="block">
+        {l.style === "rev" ? <span class="rev">{l.text}</span> : l.style === "out" ? <span class="out">{l.text}</span> : l.text}
+      </span>
+    ))}
+  </h1>
+  {lede && <p class="mt-7 text-[17px] leading-relaxed max-w-[460px] font-medium relative z-10">{lede}</p>}
+  {spec && <p class="spec mt-7 relative z-10" set:html={spec} />}
+</section>

@@ -1,0 +1,5 @@
+---
+interface Props { left: string; mid: string; right: string; }
+const { left, mid, right } = Astro.props;
+---
+<div class="lane"><span>{left}</span><span class="dash"></span><span>{mid}</span><span class="dash"></span><span>{right}</span></div>

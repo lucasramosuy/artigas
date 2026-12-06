@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import licitaciones from "../../data/licitaciones.json";
+
+const fmt = (d: string) => new Date(d).toLocaleDateString("es-UY", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+---
+<Base title="Licitaciones y compras" current="gobierno">
+  <section class="max-w-[1180px] mx-auto px-5 pt-12 pb-8">
+    <a href="/gobierno-abierto/" class="tag underline underline-offset-4 decoration-2">← Gobierno abierto</a>
+    <h1 class="h-display text-[clamp(34px,6vw,80px)] mt-6">Licitaciones <span class="rev">y compras.</span></h1>
+    <p class="mt-6 text-[17px] leading-relaxed max-w-[520px] font-medium">Todas las compras públicas con su estado y plazos a la vista. Cada llamado enlaza a su publicación oficial.</p>
+    <p class="spec mt-6">113 licitaciones publicadas · <b>muestra: últimas 8</b></p>
+  </section>
+
+  <section class="max-w-[1180px] mx-auto px-5 pb-16 relative">
+    <div class="diam absolute right-8 -top-4 z-10 hidden sm:flex"><span>PLAZO<br />VISIBLE</span></div>
+    {licitaciones.map((d, i) => (
+      <div class="crow">
+        <span class="code">L-{String(i + 1).padStart(2, "0")}</span>
+        <div class="min-w-0">
+          <h2 class="text-[clamp(15px,2vw,22px)]"><a href={d.link} target="_blank" rel="noopener">{d.title}</a></h2>
+          <p class="tag mt-2 opacity-70">Publicada {fmt(d.date)}</p>
+        </div>
+        <a class="go" href={d.link} target="_blank" rel="noopener">Bases ↗</a>
+      </div>
+    ))}
+    <p class="spec mt-8">Para ofertar — <b>registro de proveedores</b> en Tesorería, Av. Lecueder 455</p>
+  </section>
+</Base>

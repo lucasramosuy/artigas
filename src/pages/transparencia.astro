@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Lane from "../components/Lane.astro";
+
+const bloques = [
+  { code: "TR-01", title: "Estructura y autoridades", desc: "Organigrama, autoridades con cargo y mandato, y funciones de cada división." },
+  { code: "TR-02", title: "Normativa aplicable", desc: "Decretos, resoluciones y ordenanzas que rigen a la Intendencia." },
+  { code: "TR-03", title: "Presupuesto y ejecución", desc: "Presupuesto anual, ejecución mensual y rendición de cuentas." },
+  { code: "TR-04", title: "Compras y contrataciones", desc: "Licitaciones, compras directas y proveedores adjudicados." },
+  { code: "TR-05", title: "Personal y remuneraciones", desc: "Planta de funcionarios por división y escalas de sueldos." },
+  { code: "TR-06", title: "Solicitudes de acceso a la información", desc: "Formulario y plazos según la Ley 18.381 de acceso a la información pública." },
+];
+---
+<Base title="Transparencia" current="transparencia">
+  <PageHero
+    kicker="Ley 18.381 · Acceso a la información pública"
+    lines={[{ text: "Transpa-" }, { text: "rencia.", style: "rev" }]}
+    lede="En el sitio actual esta sección está vacía. Acá no: cada bloque responde lo que la ley exige publicar de oficio."
+    spec="Transparencia activa — <b>publicación de oficio</b>, sin solicitud previa"
+  />
+  <section class="max-w-[1180px] mx-auto px-5 pb-10">
+    <div class="mb-6"><Lane left="Lo" mid="que la ley" right="exige" /></div>
+    {bloques.map((b) => (
+      <div class="crow">
+        <span class="code">{b.code}</span>
+        <div class="min-w-0">
+          <h2 class="text-[clamp(19px,2.4vw,30px)]">{b.title}</h2>
+          <p class="text-[13.5px] text-[#4a4158] mt-2 max-w-[520px]">{b.desc}</p>
+        </div>
+        <a class="go" href="/gobierno-abierto/">Abrir</a>
+      </div>
+    ))}
+  </section>
+  <section class="max-w-[1180px] mx-auto px-5 pb-16">
+    <div class="border-[3px] border-ink bg-paper p-6 sm:p-8">
+      <h2 class="h-display text-[clamp(22px,3vw,34px)] mb-2">Solicitud de <span class="out">acceso</span></h2>
+      <p class="text-[14px] text-[#4a4158] mb-5 max-w-[560px]">Si lo que buscás no está publicado, la ley te da derecho a pedirlo. Plazo de respuesta: 20 días hábiles.</p>
+      <a href="/contacto/" class="btn-ink">Hacer la solicitud</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,20 @@
+---
+interface Props { color?: string; }
+const { color = "#17111F" } = Astro.props;
+---
+<svg viewBox="0 0 900 170" fill="none" aria-hidden="true" class="block w-full">
+  <path d="M0 150 H900" stroke={color} stroke-width="5"/>
+  <path d="M110 150 V44 M790 150 V44" stroke={color} stroke-width="7"/>
+  <path d="M110 44 C 330 -26 570 -26 790 44" stroke={color} stroke-width="5"/>
+  <g stroke={color} stroke-width="2.4">
+    <path d="M110 44 190 150 M110 44 270 150 M110 44 350 150 M110 44 430 150"/>
+    <path d="M790 44 710 150 M790 44 630 150 M790 44 550 150 M790 44 470 150"/>
+  </g>
+  <g stroke={color} stroke-width="6">
+    <path d="M190 150 v-14 M270 150 v-14 M350 150 v-14 M430 150 v-14 M470 150 v-14 M550 150 v-14 M630 150 v-14 M710 150 v-14"/>
+  </g>
+  <path d="M0 96 h44 M856 96 h44" stroke={color} stroke-width="4"/>
+  <text x="52" y="90" font-family="Space Mono" font-size="15" font-weight="700" fill={color} letter-spacing="3">ARTIGAS</text>
+  <text x="700" y="90" font-family="Space Mono" font-size="15" font-weight="700" fill={color} letter-spacing="3">QUARAÍ</text>
+  <text x="330" y="90" font-family="Space Mono" font-size="11" fill={color} letter-spacing="2" opacity=".8">PUENTE INTERNACIONAL DE LA CONCORDIA · 1978</text>
+</svg>

@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Lane from "../components/Lane.astro";
+
+const internos = [
+  { code: "100", title: "Mesa de entradas", desc: "Consultas generales e inicio de trámites." },
+  { code: "120", title: "Tesorería", desc: "Pagos, deuda y recibos." },
+  { code: "135", title: "Tránsito", desc: "Permisos de conducir y multas." },
+  { code: "142", title: "Bromatología", desc: "Carné de manipulador e inspecciones." },
+  { code: "150", title: "Habilitaciones", desc: "Comercios y empresas." },
+  { code: "161", title: "Turismo", desc: "Información al visitante." },
+];
+---
+<Base title="Contacto" current="contacto">
+  <PageHero
+    kicker="Lecueder 455 · Artigas"
+    lines={[{ text: "Hablemos", }, { text: "directo.", style: "rev" }]}
+    lede="Sin formularios perdidos de 2016: teléfonos, internos y un correo que llega a la división correcta."
+  />
+
+  <section class="max-w-[1180px] mx-auto px-5 pb-12 grid lg:grid-cols-2 gap-10">
+    <div>
+      <div class="mb-6"><Lane left="Internos" mid="telefónicos" right="2026" /></div>
+      {internos.map((i) => (
+        <div class="crow">
+          <span class="code">{i.code}</span>
+          <div class="min-w-0">
+            <h2 class="text-[clamp(17px,2.2vw,26px)]">{i.title}</h2>
+            <p class="text-[13.5px] text-[#4a4158] mt-1">{i.desc}</p>
+          </div>
+        </div>
+      ))}
+      <p class="spec mt-6">Central — <b>(+598) 4772 2000</b> · lunes a viernes 8:00–18:00</p>
+    </div>
+
+    <div class="border-[3px] border-ink bg-paper p-6 sm:p-8 h-max">
+      <h2 class="h-display text-[clamp(22px,3vw,34px)] mb-2">Escribinos <span class="out">acá.</span></h2>
+      <p class="text-[14px] text-[#4a4158] mb-5">Tu mensaje llega a la división que corresponde. Respondemos en 48 horas hábiles.</p>
+      <form class="space-y-4" onsubmit="return false">
+        <label class="block"><span class="tag block mb-2">Nombre</span><input class="field" type="text" placeholder="Tu nombre" /></label>
+        <label class="block"><span class="tag block mb-2">Correo</span><input class="field" type="email" placeholder="tu@correo.com" /></label>
+        <label class="block"><span class="tag block mb-2">División</span>
+          <select class="field">
+            <option>Mesa de entradas</option><option>Tesorería</option><option>Tránsito</option>
+            <option>Bromatología</option><option>Habilitaciones</option><option>Turismo</option>
+            <option>Acceso a la información pública</option>
+          </select>
+        </label>
+        <label class="block"><span class="tag block mb-2">Mensaje</span><textarea class="field" rows="4" placeholder="Contanos qué necesitás"></textarea></label>
+        <button class="btn-ink w-full" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="max-w-[1180px] mx-auto px-5 pb-16">
+    <div class="grid sm:grid-cols-3 gap-0 border-[3px] border-ink">
+      <div class="bg-paper p-5"><p class="tag opacity-60 mb-1">Dirección</p><p class="text-[14px] leading-relaxed">Av. Lecueder 455<br />55.000 Artigas, Uruguay</p></div>
+      <div class="bg-paper p-5" style="border-top:3px solid #17111F"><p class="tag opacity-60 mb-1">Horario</p><p class="text-[14px] leading-relaxed">Lunes a viernes<br />8:00 a 18:00</p></div>
+      <div class="bg-paper p-5" style="border-top:3px solid #17111F"><p class="tag opacity-60 mb-1">Municipios</p><p class="text-[14px] leading-relaxed">Bella Unión · Baltasar Brum<br />Tomás Gomensoro</p></div>
+    </div>
+  </section>
+</Base>
