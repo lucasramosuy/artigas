@@ -9,21 +9,22 @@ import internos from "../data/internos.json";
     kicker="Lecueder 472 · Artigas"
     lines={[{ text: "Hablemos" }, { text: "directo.", style: "rev" }]}
     lede="Sin formularios perdidos de 2016: el directorio telefónico real de 2026, completo y con buscador."
+    ik="cont"
   />
 
   <section class="max-w-[1180px] mx-auto px-5 pb-12">
-    <div class="mb-6"><Lane left="Internos" mid="telefónicos reales" right="datos 2026" /></div>
+    <div class="mb-6"><Lane left="Internos" mid="telefónicos reales" right="datos 2026" ik="cont.lane" /></div>
     <label class="block mb-5">
-      <span class="tag block mb-2">Buscar dependencia o número</span>
-      <input id="q" class="field" type="search" placeholder="Ej: Tributos, Licencias, 1101, Cementerio…" autocomplete="off" />
+      <span class="tag block mb-2" data-i18n="cont.qlabel">Buscar dependencia o número</span>
+      <input id="q" class="field" type="search" placeholder="Ej: Tributos, Licencias, 1101, Cementerio…" autocomplete="off" data-i18n-ph="cont.qph" />
     </label>
-    <p class="tag opacity-60 mb-4"><span id="count">{internos.reduce((a, s) => a + s.entries.length, 0)}</span> internos · vía centralita de la Intendencia</p>
+    <p class="tag opacity-60 mb-4"><span id="count">{internos.reduce((a, s) => a + s.entries.length, 0)}</span> <span data-i18n="cont.counttail">internos · vía centralita de la Intendencia</span></p>
     <div id="dir">
       {internos.map((s) => (
         <details class="sec-dir border-[3px] border-ink bg-paper" data-sec open={s.section === "Sede Central"}>
           <summary class="cursor-pointer px-5 py-4 flex items-baseline gap-3 select-none">
             <span class="font-display uppercase text-[15px]">{s.section}</span>
-            <span class="tag opacity-50 ml-auto">{s.entries.length} internos</span>
+            <span class="tag opacity-50 ml-auto">{s.entries.length} <span data-i18n="common.internos">internos</span></span>
           </summary>
           <div class="px-5 pb-4 grid sm:grid-cols-2 gap-x-8">
             {s.entries.map((e) => (
@@ -41,32 +42,32 @@ import internos from "../data/internos.json";
 
   <section class="max-w-[1180px] mx-auto px-5 pb-12 grid lg:grid-cols-2 gap-10 items-start">
     <div class="border-[3px] border-ink bg-paper p-6 sm:p-8 h-max">
-      <h2 class="h-display text-[clamp(22px,3vw,34px)] mb-2">Escribinos <span class="out">acá.</span></h2>
-      <p class="text-[14px] text-[#4a4158] mb-5">Tu mensaje llega a la división que corresponde. Respondemos en 48 horas hábiles.</p>
+      <h2 class="h-display text-[clamp(22px,3vw,34px)] mb-2"><span data-i18n="cont.fh1">Escribinos</span> <span class="out" data-i18n="cont.fh2">acá.</span></h2>
+      <p class="text-[14px] text-[#4a4158] mb-5" data-i18n="cont.fsub">Tu mensaje llega a la división que corresponde. Respondemos en 48 horas hábiles.</p>
       <form class="space-y-4" onsubmit="return false">
-        <label class="block"><span class="tag block mb-2">Nombre</span><input class="field" type="text" placeholder="Tu nombre" /></label>
-        <label class="block"><span class="tag block mb-2">Correo</span><input class="field" type="email" placeholder="tu@correo.com" /></label>
-        <label class="block"><span class="tag block mb-2">División</span>
+        <label class="block"><span class="tag block mb-2" data-i18n="cont.fname">Nombre</span><input class="field" type="text" placeholder="Tu nombre" data-i18n-ph="cont.fnameph" /></label>
+        <label class="block"><span class="tag block mb-2" data-i18n="cont.fmail">Correo</span><input class="field" type="email" placeholder="tu@correo.com" /></label>
+        <label class="block"><span class="tag block mb-2" data-i18n="cont.fdiv">División</span>
           <select class="field">
-            <option>Mesa de entradas</option><option>Tesorería</option><option>Tránsito</option>
-            <option>Bromatología</option><option>Habilitaciones</option><option>Turismo</option>
-            <option>Acceso a la información pública</option>
+            <option data-i18n="cont.opt1">Mesa de entradas</option><option data-i18n="cont.opt2">Tesorería</option><option data-i18n="cont.opt3">Tránsito</option>
+            <option data-i18n="cont.opt4">Bromatología</option><option data-i18n="cont.opt5">Habilitaciones</option><option data-i18n="cont.opt6">Turismo</option>
+            <option data-i18n="cont.opt7">Acceso a la información pública</option>
           </select>
         </label>
-        <label class="block"><span class="tag block mb-2">Mensaje</span><textarea class="field" rows="4" placeholder="Contanos qué necesitás"></textarea></label>
-        <button class="btn-ink w-full" type="submit">Enviar mensaje</button>
+        <label class="block"><span class="tag block mb-2" data-i18n="cont.fmsg">Mensaje</span><textarea class="field" rows="4" placeholder="Contanos qué necesitás" data-i18n-ph="cont.fmsgph"></textarea></label>
+        <button class="btn-ink w-full" type="submit" data-i18n="cont.fsend">Enviar mensaje</button>
       </form>
     </div>
 
     <div>
       <div class="grid gap-0 border-[3px] border-ink">
-        <div class="bg-paper p-5"><p class="tag opacity-60 mb-1">Dirección — Sede Central</p><p class="text-[14px] leading-relaxed">Av. Carlos Lecueder N° 472<br />55.000 Artigas, Uruguay</p></div>
-        <div class="bg-paper p-5 border-t-[3px] border-ink"><p class="tag opacity-60 mb-1">Horario de atención</p><p class="text-[14px] leading-relaxed">Lunes a viernes<br /><span class="opacity-60">Franja horaria a confirmar con cada repartición</span></p></div>
-        <div class="bg-paper p-5 border-t-[3px] border-ink"><p class="tag opacity-60 mb-1">Correo del despacho</p><p class="text-[14px] leading-relaxed break-all">secretaria.intendente@artigas.gub.uy</p></div>
-        <div class="bg-paper p-5 border-t-[3px] border-ink"><p class="tag opacity-60 mb-1">Junta Departamental</p><p class="text-[14px] leading-relaxed">Av. Carlos Lecueder N° 510<br />Tel. 4772 4833</p></div>
+        <div class="bg-paper p-5"><p class="tag opacity-60 mb-1" data-i18n="cont.dir1">Dirección — Sede Central</p><p class="text-[14px] leading-relaxed">Av. Carlos Lecueder N° 472<br /><span data-i18n="cont.dir2">55.000 Artigas, Uruguay</span></p></div>
+        <div class="bg-paper p-5 border-t-[3px] border-ink"><p class="tag opacity-60 mb-1" data-i18n="cont.hor">Horario de atención</p><p class="text-[14px] leading-relaxed"><span data-i18n="cont.horp">Lunes a viernes</span><br /><span class="opacity-60" data-i18n="cont.horc">Franja horaria a confirmar con cada repartición</span></p></div>
+        <div class="bg-paper p-5 border-t-[3px] border-ink"><p class="tag opacity-60 mb-1" data-i18n="cont.mail">Correo del despacho</p><p class="text-[14px] leading-relaxed break-all">secretaria.intendente@artigas.gub.uy</p></div>
+        <div class="bg-paper p-5 border-t-[3px] border-ink"><p class="tag opacity-60 mb-1" data-i18n="cont.junta">Junta Departamental</p><p class="text-[14px] leading-relaxed">Av. Carlos Lecueder N° 510<br />Tel. 4772 4833</p></div>
       </div>
-      <div class="mt-6"><Lane left="Municipios" mid="con internos propios" right="interior" /></div>
-      <p class="text-[13.5px] text-[#4a4158]">Bella Unión (61xx) · Tomás Gomensoro (62xx) · Baltasar Brum (63xx) · Bernabé Rivera (CAC). El directorio de arriba incluye todas sus dependencias.</p>
+      <div class="mt-6"><Lane left="Municipios" mid="con internos propios" right="interior" ik="cont.mun" /></div>
+      <p class="text-[13.5px] text-[#4a4158]" data-i18n="cont.munp">Bella Unión (61xx) · Tomás Gomensoro (62xx) · Baltasar Brum (63xx) · Bernabé Rivera (CAC). El directorio de arriba incluye todas sus dependencias.</p>
     </div>
   </section>
 

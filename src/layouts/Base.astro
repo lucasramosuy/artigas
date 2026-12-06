@@ -6,6 +6,7 @@ import "@fontsource/space-mono/400.css";
 import "@fontsource/space-mono/700.css";
 import "../styles/global.css";
 import Bridge from "../components/Bridge.astro";
+import i18n from "../data/i18n.json";
 
 interface Props { title: string; description?: string; current?: string; }
 const { title, description = "Propuesta de rediseño del sitio de la Intendencia de Artigas.", current = "" } = Astro.props;
@@ -27,23 +28,40 @@ const nav = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title} — Intendencia de Artigas</title>
   <meta name="description" content={description} />
+  <meta name="theme-color" content="#8E6FC8" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Intendencia de Artigas" />
+  <meta property="og:title" content={`${title} — Intendencia de Artigas`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://artigas.pages.dev/og.png" />
+  <meta property="og:locale" content="es_UY" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body class="overflow-x-hidden">
+  <a href="#main" class="skip" data-i18n="common.skip">Saltar al contenido</a>
   <header class="border-b-[3px] border-ink">
     <div class="max-w-[1180px] mx-auto flex justify-between items-center gap-4 px-5 py-4">
       <a href="/" class="font-display text-[15px] tracking-[.14em] uppercase leading-tight">Intendencia<br class="sm:hidden" /> de Artigas</a>
-      <span class="bg-ink text-amatista font-mono font-bold text-[11px] sm:text-xs px-3.5 py-2 rounded tracking-[.1em] whitespace-nowrap">RUTA 30 · KM 0</span>
+      <div class="flex items-center gap-3">
+        <a href="/buscar/" class="btn-out !py-1.5 !px-3 !text-[11px] !border-2 font-mono" data-i18n="common.buscar">Buscar</a>
+        <div class="flex border-[3px] border-ink rounded overflow-hidden font-mono font-bold text-[11px]" role="group" aria-label="Idioma / Idioma">
+          <button type="button" class="lang-btn px-2.5 py-1.5" data-lang="es" aria-label="Español">ES</button>
+          <button type="button" class="lang-btn px-2.5 py-1.5 border-l-[3px] border-ink" data-lang="pt" aria-label="Português">PT</button>
+        </div>
+        <span class="bg-ink text-amatista font-mono font-bold text-[11px] sm:text-xs px-3.5 py-2 rounded tracking-[.1em] whitespace-nowrap hidden sm:inline">RUTA 30 · KM 0</span>
+      </div>
     </div>
-    <nav class="border-t-[3px] border-ink">
+    <nav aria-label="Secciones" class="border-t-[3px] border-ink">
       <div class="max-w-[1180px] mx-auto px-5 flex gap-6 overflow-x-auto">
         {nav.map((n) => (
-          <a class="navlink" href={n.href} aria-current={current === n.key ? "page" : undefined}>{n.label}</a>
+          <a class="navlink" href={n.href} aria-current={current === n.key ? "page" : undefined} data-i18n={`nav.${n.key}`}>{n.label}</a>
         ))}
       </div>
     </nav>
   </header>
 
-  <main><slot /></main>
+  <main id="main"><slot /></main>
 
   <footer class="bg-ink text-amatista">
     <div class="max-w-[1180px] mx-auto px-5 pt-14 pb-2">
@@ -56,5 +74,35 @@ const nav = [
       <span>30°28'S — 56°28'W</span>
     </div>
   </footer>
+
+  <script is:inline define:vars={{ dict: i18n }}>
+    (function () {
+      var KEY = "artigas-lang";
+      function apply(lang) {
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : "es";
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          if (!el.dataset.es) el.dataset.es = el.textContent;
+          el.textContent = lang === "pt" && dict[el.dataset.i18n] ? dict[el.dataset.i18n] : el.dataset.es;
+        });
+        document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+          if (!el.dataset.es) el.dataset.es = el.getAttribute("placeholder") || "";
+          el.setAttribute("placeholder", lang === "pt" && dict[el.dataset.i18nPh] ? dict[el.dataset.i18nPh] : el.dataset.es);
+        });
+        document.querySelectorAll(".lang-btn").forEach(function (b) {
+          var on = b.dataset.lang === lang;
+          b.classList.toggle("bg-ink", on);
+          b.classList.toggle("text-amatista", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+      }
+      var lang = "es";
+      try { lang = localStorage.getItem(KEY) || "es"; } catch (e) {}
+      document.querySelectorAll(".lang-btn").forEach(function (b) {
+        b.addEventListener("click", function () { apply(b.dataset.lang); });
+      });
+      apply(lang);
+    })();
+  </script>
 </body>
 </html>

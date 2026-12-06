@@ -61,3 +61,13 @@ a.crow:hover, .crow:has(a.stretched:hover) { background: var(--color-stone); }
 .prose-art ul { list-style: none; margin: 0 0 1em; }
 .prose-art ul li { padding-left: 1.4em; position: relative; margin-bottom: .45em; line-height: 1.5; }
 .prose-art ul li::before { content: ""; position: absolute; left: 0; top: .5em; width: .7em; height: 3px; background: var(--color-ink); }
+
+/* ---- accesibilidad ---- */
+.skip { position: absolute; left: -9999px; top: 0; z-index: 60; }
+.skip:focus-visible { left: 10px; top: 10px; background: var(--color-ink); color: var(--color-amatista); font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 10px 14px; border-radius: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-amatista-d); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marq { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
