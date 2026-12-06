@@ -2,38 +2,44 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Lane from "../components/Lane.astro";
-
-const internos = [
-  { code: "100", title: "Mesa de entradas", desc: "Consultas generales e inicio de trámites." },
-  { code: "120", title: "Tesorería", desc: "Pagos, deuda y recibos." },
-  { code: "135", title: "Tránsito", desc: "Permisos de conducir y multas." },
-  { code: "142", title: "Bromatología", desc: "Carné de manipulador e inspecciones." },
-  { code: "150", title: "Habilitaciones", desc: "Comercios y empresas." },
-  { code: "161", title: "Turismo", desc: "Información al visitante." },
-];
+import internos from "../data/internos.json";
 ---
-<Base title="Contacto" current="contacto">
+<Base title="Contacto" current="contacto" description="Internos telefónicos 2026 de la Intendencia de Artigas, direcciones y contacto por división.">
   <PageHero
-    kicker="Lecueder 455 · Artigas"
-    lines={[{ text: "Hablemos", }, { text: "directo.", style: "rev" }]}
-    lede="Sin formularios perdidos de 2016: teléfonos, internos y un correo que llega a la división correcta."
+    kicker="Lecueder 472 · Artigas"
+    lines={[{ text: "Hablemos" }, { text: "directo.", style: "rev" }]}
+    lede="Sin formularios perdidos de 2016: el directorio telefónico real de 2026, completo y con buscador."
   />
 
-  <section class="max-w-[1180px] mx-auto px-5 pb-12 grid lg:grid-cols-2 gap-10">
-    <div>
-      <div class="mb-6"><Lane left="Internos" mid="telefónicos" right="2026" /></div>
-      {internos.map((i) => (
-        <div class="crow">
-          <span class="code">{i.code}</span>
-          <div class="min-w-0">
-            <h2 class="text-[clamp(17px,2.2vw,26px)]">{i.title}</h2>
-            <p class="text-[13.5px] text-[#4a4158] mt-1">{i.desc}</p>
+  <section class="max-w-[1180px] mx-auto px-5 pb-12">
+    <div class="mb-6"><Lane left="Internos" mid="telefónicos reales" right="datos 2026" /></div>
+    <label class="block mb-5">
+      <span class="tag block mb-2">Buscar dependencia o número</span>
+      <input id="q" class="field" type="search" placeholder="Ej: Tributos, Licencias, 1101, Cementerio…" autocomplete="off" />
+    </label>
+    <p class="tag opacity-60 mb-4"><span id="count">{internos.reduce((a, s) => a + s.entries.length, 0)}</span> internos · vía centralita de la Intendencia</p>
+    <div id="dir">
+      {internos.map((s) => (
+        <details class="sec-dir border-[3px] border-ink bg-paper" data-sec open={s.section === "Sede Central"}>
+          <summary class="cursor-pointer px-5 py-4 flex items-baseline gap-3 select-none">
+            <span class="font-display uppercase text-[15px]">{s.section}</span>
+            <span class="tag opacity-50 ml-auto">{s.entries.length} internos</span>
+          </summary>
+          <div class="px-5 pb-4 grid sm:grid-cols-2 gap-x-8">
+            {s.entries.map((e) => (
+              <div class="row-dir flex justify-between gap-4 py-2 border-t-2 border-ink/10 text-[13.5px]" data-dep={e.dep.toLowerCase()} data-num={e.num}>
+                <span>{e.dep}</span>
+                <span class="font-mono font-bold flex-none">{e.num}</span>
+              </div>
+            ))}
           </div>
-        </div>
+        </details>
       ))}
-      <p class="spec mt-6">Central — <b>(+598) 4772 2000</b> · lunes a viernes 8:00–18:00</p>
     </div>
+    <p class="spec mt-6">Fuente — <b>directorio oficial de internos 2026</b> publicado en artigas.gub.uy · Línea central <b>a confirmar</b></p>
+  </section>
 
+  <section class="max-w-[1180px] mx-auto px-5 pb-12 grid lg:grid-cols-2 gap-10 items-start">
     <div class="border-[3px] border-ink bg-paper p-6 sm:p-8 h-max">
       <h2 class="h-display text-[clamp(22px,3vw,34px)] mb-2">Escribinos <span class="out">acá.</span></h2>
       <p class="text-[14px] text-[#4a4158] mb-5">Tu mensaje llega a la división que corresponde. Respondemos en 48 horas hábiles.</p>
@@ -51,13 +57,38 @@ const internos = [
         <button class="btn-ink w-full" type="submit">Enviar mensaje</button>
       </form>
     </div>
-  </section>
 
-  <section class="max-w-[1180px] mx-auto px-5 pb-16">
-    <div class="grid sm:grid-cols-3 gap-0 border-[3px] border-ink">
-      <div class="bg-paper p-5"><p class="tag opacity-60 mb-1">Dirección</p><p class="text-[14px] leading-relaxed">Av. Lecueder 455<br />55.000 Artigas, Uruguay</p></div>
-      <div class="bg-paper p-5" style="border-top:3px solid #17111F"><p class="tag opacity-60 mb-1">Horario</p><p class="text-[14px] leading-relaxed">Lunes a viernes<br />8:00 a 18:00</p></div>
-      <div class="bg-paper p-5" style="border-top:3px solid #17111F"><p class="tag opacity-60 mb-1">Municipios</p><p class="text-[14px] leading-relaxed">Bella Unión · Baltasar Brum<br />Tomás Gomensoro</p></div>
+    <div>
+      <div class="grid gap-0 border-[3px] border-ink">
+        <div class="bg-paper p-5"><p class="tag opacity-60 mb-1">Dirección — Sede Central</p><p class="text-[14px] leading-relaxed">Av. Carlos Lecueder N° 472<br />55.000 Artigas, Uruguay</p></div>
+        <div class="bg-paper p-5 border-t-[3px] border-ink"><p class="tag opacity-60 mb-1">Horario de atención</p><p class="text-[14px] leading-relaxed">Lunes a viernes<br /><span class="opacity-60">Franja horaria a confirmar con cada repartición</span></p></div>
+        <div class="bg-paper p-5 border-t-[3px] border-ink"><p class="tag opacity-60 mb-1">Correo del despacho</p><p class="text-[14px] leading-relaxed break-all">secretaria.intendente@artigas.gub.uy</p></div>
+        <div class="bg-paper p-5 border-t-[3px] border-ink"><p class="tag opacity-60 mb-1">Junta Departamental</p><p class="text-[14px] leading-relaxed">Av. Carlos Lecueder N° 510<br />Tel. 4772 4833</p></div>
+      </div>
+      <div class="mt-6"><Lane left="Municipios" mid="con internos propios" right="interior" /></div>
+      <p class="text-[13.5px] text-[#4a4158]">Bella Unión (61xx) · Tomás Gomensoro (62xx) · Baltasar Brum (63xx) · Bernabé Rivera (CAC). El directorio de arriba incluye todas sus dependencias.</p>
     </div>
   </section>
+
+  <script>
+    const q = document.getElementById("q");
+    const rows = Array.from(document.querySelectorAll(".row-dir"));
+    const secs = Array.from(document.querySelectorAll(".sec-dir"));
+    const count = document.getElementById("count");
+    q?.addEventListener("input", () => {
+      const v = q.value.trim().toLowerCase();
+      let n = 0;
+      rows.forEach((r) => {
+        const hit = !v || r.dataset.dep.includes(v) || r.dataset.num.includes(v);
+        r.style.display = hit ? "" : "none";
+        if (hit) n++;
+      });
+      secs.forEach((s) => {
+        const visible = Array.from(s.querySelectorAll(".row-dir")).some((r) => r.style.display !== "none");
+        s.style.display = visible ? "" : "none";
+        if (v && visible) s.open = true;
+      });
+      count.textContent = n;
+    });
+  </script>
 </Base>
