@@ -53,7 +53,7 @@ const nav = [
       </div>
     </div>
     <nav aria-label="Secciones" class="border-t-[3px] border-ink">
-      <div class="max-w-[1180px] mx-auto px-5 flex gap-6 overflow-x-auto">
+      <div class="max-w-[1180px] mx-auto px-5 grid grid-cols-2 gap-x-5 sm:flex sm:flex-wrap sm:gap-x-6">
         {nav.map((n) => (
           <a class="navlink" href={n.href} aria-current={current === n.key ? "page" : undefined} data-i18n={`nav.${n.key}`}>{n.label}</a>
         ))}

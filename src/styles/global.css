@@ -54,6 +54,11 @@ a.crow:hover, .crow:has(a.stretched:hover) { background: var(--color-stone); }
 .tag { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 
 .navlink { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 10px 2px; border-bottom: 3px solid transparent; white-space: nowrap; }
+@media (max-width: 639px) {
+  .navlink { display: block; padding: 12px 2px; border-bottom: 2px dashed color-mix(in srgb, var(--color-ink) 30%, transparent); white-space: normal; }
+  .navlink:hover { border-bottom-style: solid; }
+  .navlink[aria-current="page"] { border-bottom: 2px solid var(--color-ink); }
+}
 .navlink:hover { border-bottom-color: var(--color-ink); }
 .navlink[aria-current="page"] { border-bottom-color: var(--color-ink); }
 
