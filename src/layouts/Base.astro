@@ -53,10 +53,16 @@ const nav = [
       </div>
     </div>
     <nav aria-label="Secciones" class="border-t-[3px] border-ink">
-      <div class="max-w-[1180px] mx-auto px-5 grid grid-cols-2 gap-x-5 sm:flex sm:flex-wrap sm:gap-x-6">
-        {nav.map((n) => (
-          <a class="navlink" href={n.href} aria-current={current === n.key ? "page" : undefined} data-i18n={`nav.${n.key}`}>{n.label}</a>
-        ))}
+      <div class="max-w-[1180px] mx-auto px-5">
+        <button type="button" id="menu-btn" class="sm:hidden w-full flex items-center justify-between py-3.5 font-mono font-bold text-[11px] tracking-[.18em] uppercase" aria-expanded="false" aria-controls="nav-list">
+          <span data-i18n="nav.menu">Menú</span>
+          <span aria-hidden="true" class="border-[3px] border-ink rounded px-2 py-0.5 leading-none">≡</span>
+        </button>
+        <div id="nav-list" class="hidden flex-col sm:flex sm:flex-row sm:flex-wrap sm:gap-x-6">
+          {nav.map((n) => (
+            <a class="navlink" href={n.href} aria-current={current === n.key ? "page" : undefined} data-i18n={`nav.${n.key}`}>{n.label}</a>
+          ))}
+        </div>
       </div>
     </nav>
   </header>
@@ -102,6 +108,18 @@ const nav = [
         b.addEventListener("click", function () { apply(b.dataset.lang); });
       });
       apply(lang);
+      var mb = document.getElementById("menu-btn");
+      var nl = document.getElementById("nav-list");
+      if (mb && nl) {
+        mb.addEventListener("click", function () {
+          var open = nl.classList.toggle("hidden");
+          nl.classList.toggle("flex", !open);
+          mb.setAttribute("aria-expanded", open ? "false" : "true");
+        });
+        nl.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nl.classList.add("hidden"); nl.classList.remove("flex"); mb.setAttribute("aria-expanded", "false"); }
+        });
+      }
     })();
   </script>
 </body>

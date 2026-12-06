@@ -337,5 +337,6 @@
   "buscar.none": "Nada encontrado para essa busca — tente outra palavra.",
   "buscar.loading": "Carregando o arquivo de normas…",
   "home.ledeb": "trâmites, pagamentos e normas sem aduana.",
-  "home.s3b": "habitantes"
+  "home.s3b": "habitantes",
+  "nav.menu": "Menu"
 }
